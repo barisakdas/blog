@@ -3,7 +3,6 @@ baslik: "Our Intention Is Set: Let's Build a RAG"
 tarih: 2026-01-22
 ozet: "A guide to building a solid RAG at enterprise scale, in a single article."
 konu: yapay-zeka
-taslak: true
 arama: [how to build a rag, chunking strategy, split documents into chunks, step by step guide]
 ceviri: niyet-ettik-rag-yapmaya
 ---

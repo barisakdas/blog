@@ -1,8 +1,7 @@
 import { defineConfig } from 'astro/config';
 import { satteri } from '@astrojs/markdown-satteri';
 
-// Yayın adresi. Site bir alt klasörden yayınlanacaksa (ör. GitHub Pages'te
-// barisakdas.github.io/blog) aşağıdaki '/' yerine '/blog' yazmak yeterli.
+// Yayın adresi .github/workflows/yayin.yml dosyasından gelir. Bilgisayarda site kökten çalışır.
 const SITE = process.env.SITE ?? 'https://barisakdas.github.io';
 const BASE = process.env.BASE_PATH ?? '/';
 

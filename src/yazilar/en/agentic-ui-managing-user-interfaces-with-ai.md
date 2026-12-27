@@ -3,7 +3,6 @@ baslik: "Agentic UI: Managing User Interfaces with AI"
 tarih: 2026-12-27
 ozet: "How can AI interact with an application's screens and business operations while the existing software architecture stays in place?"
 konu: yapay-zeka
-taslak: true
 ceviri: agentic-ui-yapay-zeka-ile-kullanici-arayuzlerinin-yonetimi
 ---
 

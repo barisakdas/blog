@@ -3,7 +3,6 @@ baslik: "What Is RAG, and Why Does It Fall Short in Many Organizations?"
 tarih: 2026-01-11
 ozet: "RAG has recently moved to the centre of enterprise projects. Why it often goes quietly wrong, and where."
 konu: yapay-zeka
-taslak: true
 arama: [what is rag, rag definition, retrieval augmented generation, outdated embeddings, stale embeddings]
 ceviri: rag-nedir-ve-neden-bircok-kurumda-bekleneni-vermez
 ---

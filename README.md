@@ -12,6 +12,10 @@ npm run build    # dist/ klasörüne yayın çıktısı
 
 Node 22.23.4 veya üstü gerekir.
 
+## Yayın
+
+`main` dalına her gönderimde GitHub Actions siteyi derler ve https://barisakdas.github.io/blog/ adresinde yayınlar.
+
 ## Yazı ekleme
 
 Türkçe yazı `src/yazilar/tr`, İngilizce yazı `src/yazilar/en` klasörüne konur. Yazı yalnızca kendi dilindeki listede, aramada ve RSS'te görünür:
@@ -61,6 +65,6 @@ Menüdeki sayfaların her biri için bir bölüm var, metinleri `src/paneller/tr
 - İletişim adresi: `src/site.ts` içindeki `eposta`. Site sunucusuz olduğu için form ziyaretçinin mail uygulamasını hazır metinle açar
 - Düğme ve menü yazıları, sayfa adresleri: `src/diller.ts`
 - Logo: `src/logo.svg`. Değiştirince `node araclar/gorseller.mjs` ikonları ve paylaşım görselini yeniden üretir (Chrome gerekir)
-- Yayın adresi: `astro.config.mjs` içindeki `SITE` ve `BASE`
+- Yayın adresi: `.github/workflows/yayin.yml` içindeki `SITE` ve `BASE_PATH`
 - Renkler ve yazı tipleri: `src/styles/genel.css`
 - 3D sahnenin akışı: `src/sahne/sahne.ts`, maketin katları: `src/sahne/maket.ts`, arka plandaki deniz: `src/sahne/deniz.ts`
