@@ -1,0 +1,39 @@
+---
+import { render } from 'astro:content';
+import { METIN, ikiDil, type Dil } from '../diller';
+import Taban from '../layouts/Taban.astro';
+import Sahne from '../sahne/Sahne.astro';
+import { boySinifi, tarihYaz, type yazilariGetir } from '../yazilar';
+
+type Yazi = Awaited<ReturnType<typeof yazilariGetir>>[number];
+interface Props { dil: Dil; yazi: Yazi; yeni?: Yazi; eski?: Yazi }
+const { dil, yazi, yeni, eski } = Astro.props;
+const m = METIN[dil];
+const { Content } = await render(yazi.girdi);
+const karsilik = { ...ikiDil('yazilar'), [dil]: yazi.adres, ...(yazi.ceviri && { [yazi.ceviri.dil]: yazi.ceviri.adres }) };
+---
+
+<Taban {dil} karsilik={karsilik} cevrildi={!!yazi.ceviri} bolum="yazilar" baslik={yazi.baslik} aciklama={yazi.ozet} yazi>
+  <main>
+    <article>
+      <Sahne mod="yazi">
+        <header class="panel" data-isaret={yazi.isaret}>
+          <div class="soz">
+            <h1 class:list={[boySinifi(yazi.baslik), "yazildigi-gibi"]}>{yazi.baslik}</h1>
+            <p>
+              <time datetime={yazi.tarih.toISOString().slice(0, 10)}>{tarihYaz(yazi.tarih, dil)}</time>, {m.okuma(yazi.dakika)}
+            </p>
+            {yazi.ceviri && <p class="ceviri"><a href={yazi.ceviri.adres} hreflang={yazi.ceviri.dil} lang={yazi.ceviri.dil}>{m.ceviri}</a></p>}
+          </div>
+        </header>
+      </Sahne>
+      <div id="icerik" class="metin"><Content /></div>
+    </article>
+    {(yeni || eski) && (
+      <nav class="komsu" aria-label={m.digerYazilar}>
+        {eski && <a href={eski.adres} rel="prev"><span>{m.onceki}</span>{eski.baslik}</a>}
+        {yeni && <a href={yeni.adres} rel="next"><span>{m.sonraki}</span>{yeni.baslik}</a>}
+      </nav>
+    )}
+  </main>
+</Taban>

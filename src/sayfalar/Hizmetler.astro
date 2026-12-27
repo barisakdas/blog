@@ -1,0 +1,45 @@
+---
+import { render } from 'astro:content';
+import { METIN, adres, ikiDil, type Dil } from '../diller';
+import Cizim from '../layouts/Cizim.astro';
+import HizmetSimgesi from '../layouts/HizmetSimgesi.astro';
+import Taban from '../layouts/Taban.astro';
+import Sahne from '../sahne/Sahne.astro';
+import { hizmetleriGetir, cozumleriGetir } from '../yazilar';
+
+const { dil } = Astro.props as { dil: Dil };
+const m = METIN[dil];
+const cozumler = await cozumleriGetir(dil);
+const hizmetler = await Promise.all((await hizmetleriGetir(dil)).map(async (h) => ({ ...h.data, Content: (await render(h)).Content })));
+---
+
+<Taban {dil} karsilik={ikiDil('hizmetler')} bolum="hizmetler" baslik={m.hizmetler} aciklama={m.hizmetAciklama}>
+  <main>
+    <Sahne mod="yazi">
+      <header class="panel" data-isaret="{ }">
+        <div class="soz">
+          <h1 class="kisa">{m.hizmetler}</h1>
+          <p>{m.hizmetGiris}</p>
+        </div>
+      </header>
+    </Sahne>
+    <div id="icerik" class="govde">
+      {hizmetler.map(({ Content, ...h }) => (
+        <article id={h.kod}>
+          <div class="hizmet-ad"><HizmetSimgesi kod={h.kod} /><h2>{h.baslik}</h2></div>
+          <div class="sunum"><Content /></div>
+          <Cizim katlar={[{ ad: m.kapsam, kutular: h.kapsam }]} />
+          <div class="hizmet-alt">
+            <a class="dugme dolu" href={adres(dil, 'iletisim', `?konu=${h.kod}`)} aria-label={`${m.bunuKonusalim}: ${h.baslik}`}>{m.bunuKonusalim}</a>
+            {cozumler.filter((i) => i.data.hizmet === h.kod).map((i) => <p class="ornek">{m.ornekIs}: <a href={adres(dil, 'cozumler', `#${i.data.kod}`)}>{i.data.baslik}</a></p>)}
+          </div>
+        </article>
+      ))}
+      <article>
+        <h2>{m.hangisi}</h2>
+        <p class="sunum">{m.hangisiYanit}</p>
+        <a class="dugme dolu" href={adres(dil, 'iletisim')}>{m.mesajYaz}</a>
+      </article>
+    </div>
+  </main>
+</Taban>

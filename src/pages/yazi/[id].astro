@@ -1,0 +1,13 @@
+---
+import Yazi from '../../sayfalar/Yazi.astro';
+import { yazilariGetir } from '../../yazilar';
+
+export async function getStaticPaths() {
+  const yazilar = await yazilariGetir('tr');
+  return yazilar.map((yazi, i) => ({
+    params: { id: yazi.id },
+    props: { yazi, yeni: yazilar[i - 1], eski: yazilar[i + 1] },
+  }));
+}
+---
+<Yazi dil="tr" {...Astro.props} />

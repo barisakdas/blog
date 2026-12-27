@@ -1,0 +1,166 @@
+---
+import { METIN, adres, ikiDil, type Dil } from '../diller';
+import KonuSimgesi from '../layouts/KonuSimgesi.astro';
+import Taban from '../layouts/Taban.astro';
+import Sahne from '../sahne/Sahne.astro';
+import { tarihYaz, yazilariGetir } from '../yazilar';
+
+const { dil } = Astro.props as { dil: Dil };
+const m = METIN[dil];
+const yazilar = await yazilariGetir(dil);
+---
+
+<Taban {dil} karsilik={ikiDil('yazilar')} bolum="yazilar" baslik={m.yazilar} aciklama={m.listeAciklama}>
+  <main>
+    <Sahne mod="yazi">
+      <header class="panel" data-isaret="{ }">
+        <div class="soz">
+          <h1 class="kisa">{m.yazilar}</h1>
+          <p>{m.listeAciklama}</p>
+        </div>
+      </header>
+    </Sahne>
+    <div id="icerik" class="govde arsiv">
+    <form role="search" data-arama={adres(dil, 'arama')} data-sonuc={JSON.stringify(m.sonuc)} hidden>
+      <label for="soru">{m.soru}</label>
+      <div class="kutu">
+        <input id="soru" name="s" type="search" autocomplete="off" enterkeyhint="search" maxlength="200" />
+        <button type="button" data-temizle hidden>{m.temizle}</button>
+      </div>
+    </form>
+    <p class="durum" role="status">{yazilar.length ? m.listeDurum(yazilar.length) : m.yaziYok}</p>
+    <ol class="liste">
+      {yazilar.map((y) => (
+        <li data-id={y.id}>
+          <KonuSimgesi konu={y.konu} isaret={y.isaret} />
+          <div>
+            <h2><a href={y.adres}>{y.baslik}</a></h2>
+            {y.ozet && <p class="ozet">{y.ozet}</p>}
+            <p class="alinti" hidden></p>
+          </div>
+          <time datetime={y.tarih.toISOString().slice(0, 10)}>{tarihYaz(y.tarih, dil)}{y.taslak && `, ${m.taslak}`}</time>
+        </li>
+      ))}
+    </ol>
+    </div>
+  </main>
+</Taban>
+
+<script>
+  import { aramaKur, isaretle, type Sonuc } from '../arama';
+
+  const form = document.querySelector<HTMLFormElement>('[data-arama]')!;
+  const soz = JSON.parse(form.dataset.sonuc!) as Record<'yok' | 'yakin' | 'tek' | 'cok' | 'hata', string>;
+  const girdi = form.querySelector('input')!;
+  const temizle = form.querySelector<HTMLButtonElement>('[data-temizle]')!;
+  const durum = document.querySelector<HTMLElement>('.durum')!;
+  const liste = document.querySelector<HTMLElement>('.liste')!;
+  const satirlar = [...liste.children] as HTMLElement[];
+  const ilkDurum = durum.textContent!;
+  const azHareket = matchMedia('(prefers-reduced-motion: reduce)');
+
+  let ara: Promise<ReturnType<typeof aramaKur>> | undefined;
+  const hazirla = () =>
+    (ara ??= fetch(form.dataset.arama!)
+      .then((y) => (y.ok ? y.json() : Promise.reject(new Error(String(y.status)))))
+      .then(aramaKur)
+      .catch((h) => {
+        ara = undefined;
+        throw h;
+      }));
+
+  function goster(sonuclar: Sonuc[] | null, soru: string) {
+    const eski = new Map(satirlar.map((s) => [s, s.hidden ? null : s.getBoundingClientRect().top]));
+    const sira = new Map(sonuclar?.map((s, i) => [s.id, { ...s, i }]));
+
+    for (const s of satirlar) {
+      const sonuc = sira.get(s.dataset.id!);
+      s.hidden = !!sonuclar && !sonuc;
+      const alinti = s.querySelector<HTMLElement>('.alinti')!;
+      const ozet = s.querySelector<HTMLElement>('.ozet');
+      alinti.hidden = !sonuc?.cumle;
+      if (ozet) ozet.hidden = !alinti.hidden;
+      alinti.replaceChildren(
+        ...(sonuc?.cumle ? isaretle(sonuc.cumle, soru) : []).map(({ metin, vurgu }) => {
+          if (!vurgu) return document.createTextNode(metin);
+          const m = document.createElement('mark');
+          m.textContent = metin;
+          return m;
+        }),
+      );
+      const a = s.querySelector('a')!;
+      a.hash = sonuc?.capa ?? '';
+    }
+    const yeni = sonuclar ? [...satirlar].sort((a, b) => (sira.get(a.dataset.id!)?.i ?? 1e9) - (sira.get(b.dataset.id!)?.i ?? 1e9)) : satirlar;
+    liste.append(...yeni);
+
+    if (!azHareket.matches) {
+      for (const s of yeni) {
+        const once = eski.get(s);
+        if (s.hidden) continue;
+        if (once == null) s.animate({ opacity: [0, 1] }, 200);
+        else {
+          const fark = once - s.getBoundingClientRect().top;
+          if (Math.abs(fark) > 1) s.animate({ transform: [`translateY(${fark}px)`, 'none'] }, { duration: 320, easing: 'cubic-bezier(.2,.8,.2,1)' });
+        }
+      }
+    }
+
+    durum.textContent = !sonuclar
+      ? ilkDurum
+      : !sonuclar.length
+        ? soz.yok
+        : sonuclar[0].kapsam < 0.5
+          ? soz.yakin
+          : sonuclar.length === 1
+            ? soz.tek
+            : soz.cok.replace('#', String(sonuclar.length));
+  }
+
+  let sayac = 0;
+  async function calistir() {
+    const benim = ++sayac;
+    const soru = girdi.value.trim();
+    temizle.hidden = !girdi.value;
+    const adres = new URL(location.href);
+    if (soru) adres.searchParams.set('s', soru);
+    else adres.searchParams.delete('s');
+    history.replaceState(history.state, '', adres);
+    if (!soru) return goster(null, '');
+    try {
+      const bul = await hazirla();
+      if (benim === sayac) goster(bul(soru), soru);
+    } catch {
+      if (benim !== sayac) return;
+      goster(null, '');
+      durum.textContent = soz.hata;
+    }
+  }
+
+  let bekle: ReturnType<typeof setTimeout>;
+  girdi.addEventListener('focus', () => void hazirla().catch(() => {}), { once: true });
+  girdi.addEventListener('input', () => {
+    clearTimeout(bekle);
+    bekle = setTimeout(calistir, 150);
+  });
+  form.addEventListener('submit', (o) => {
+    o.preventDefault();
+    clearTimeout(bekle);
+    void calistir();
+  });
+  temizle.addEventListener('click', () => {
+    clearTimeout(bekle);
+    girdi.value = '';
+    girdi.focus();
+    void calistir();
+  });
+
+  if (satirlar.length) form.hidden = false;
+  const odaklan = () => {
+    if (location.hash === '#soru') girdi.focus({ preventScroll: true });
+  };
+  odaklan();
+  addEventListener('hashchange', odaklan);
+  girdi.value = new URLSearchParams(location.search).get('s') ?? '';
+  if (girdi.value) void calistir();
+</script>

@@ -1,0 +1,49 @@
+---
+import { METIN, adres, type Dil } from '../diller';
+import { SITE } from '../site';
+import { yazilariGetir } from '../yazilar';
+import DilSecimi from './Dil.astro';
+import Logo from './Logo.astro';
+
+interface Props { dil: Dil; karsilik: Record<Dil, string>; bolum?: 'hakkimda' | 'hizmetler' | 'cozumler' | 'yazilar' | 'iletisim' }
+const { dil, karsilik, bolum } = Astro.props;
+const m = METIN[dil];
+const [sonYazi] = await yazilariGetir(dil);
+const baglar = [
+  { ad: m.hakkimda, adres: adres(dil, 'hakkimda'), burada: bolum === 'hakkimda' },
+  { ad: m.hizmetler, adres: adres(dil, 'hizmetler'), burada: bolum === 'hizmetler' },
+  { ad: m.cozumler, adres: adres(dil, 'cozumler'), burada: bolum === 'cozumler' },
+  { ad: m.yazilar, adres: adres(dil, 'yazilar'), burada: bolum === 'yazilar' },
+];
+---
+
+<header class="ust">
+  <a class="marka" href={adres(dil, 'ana')} aria-label={`${SITE.ad}, ${m.anaSayfa}`}><Logo /><span>{SITE.ad}</span></a>
+  <nav class="genis" aria-label="Site">
+    {baglar.map((b) => <a href={b.adres} aria-current={b.burada ? 'true' : undefined}>{b.ad}</a>)}
+  </nav>
+  <div class="arac">
+    <DilSecimi {dil} {karsilik} />
+    <a class="simge genis" href={adres(dil, 'yazilar', '#soru')} aria-label={m.yazilardaAra}>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m15.5 15.5 5 5" /></svg>
+    </a>
+    <a class="dugme dolu genis" href={adres(dil, 'iletisim')} aria-current={bolum === 'iletisim' ? 'true' : undefined}>{m.iletisim}</a>
+    <button class="simge dar" type="button" popovertarget="menu" aria-label={m.menu}>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16" /></svg>
+    </button>
+  </div>
+</header>
+
+<nav id="menu" popover aria-label={m.menu}>
+  {baglar.map((b) => <a href={b.adres} aria-current={b.burada ? 'true' : undefined}>{b.ad}</a>)}
+  <a href={adres(dil, 'iletisim')} aria-current={bolum === 'iletisim' ? 'true' : undefined}>{m.iletisim}</a>
+  {sonYazi && <a class="son-yazi" href={sonYazi.adres}><span>{m.sonYazi}</span>{sonYazi.baslik}</a>}
+</nav>
+
+<script>
+  const menu = document.querySelector<HTMLElement>('#menu')!;
+  // Aynı sayfadaki bir bölüme gidince menü açık kalmasın.
+  menu.addEventListener('click', (o) => {
+    if ((o.target as HTMLElement).closest('a')) menu.hidePopover();
+  });
+</script>

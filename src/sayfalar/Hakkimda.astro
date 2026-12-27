@@ -1,0 +1,87 @@
+---
+import { Image } from 'astro:assets';
+import { getEntry, render } from 'astro:content';
+import { METIN, adres, ikiDil, type Dil } from '../diller';
+import foto from '../hakkimda/baris-akdas.webp';
+import Taban from '../layouts/Taban.astro';
+import Sahne from '../sahne/Sahne.astro';
+import { SITE, TANITIM } from '../site';
+
+const { dil } = Astro.props as { dil: Dil };
+const m = METIN[dil];
+const girdi = (await getEntry('hakkimda', dil))!;
+const { Content } = await render(girdi);
+const { baslik, kunye, odak, deneyim, egitim, teknoloji } = girdi.data;
+---
+
+<Taban {dil} karsilik={ikiDil('hakkimda')} bolum="hakkimda" baslik={baslik} kisi>
+  <main>
+    <Sahne mod="yazi">
+      <header class="panel" data-isaret="BA">
+        <div class="soz">
+          <h1 class="kisa">{baslik}</h1>
+          <p class="unvan">{TANITIM[dil].unvan}</p>
+          <p>{TANITIM[dil].giris}</p>
+        </div>
+      </header>
+    </Sahne>
+    <div id="icerik" class="profil">
+      <section class="tanisma">
+        <Image src={foto} alt={SITE.ad} width={320} height={320} loading="eager" />
+        <div>
+          <Content />
+          <dl class="kunye">
+            {kunye.map((k) => <div><dt>{k.ad}</dt><dd>{k.deger}</dd></div>)}
+          </dl>
+        </div>
+      </section>
+      <section>
+        <h2>{m.profil.odak}</h2>
+        <dl class="odak">
+          {odak.map((o) => <div><dt>{o.ad}</dt><dd>{o.metin}</dd></div>)}
+        </dl>
+      </section>
+      <section>
+        <h2>{m.profil.deneyim}</h2>
+        <ol class="deneyim">
+          {deneyim.map((d) => (
+            <li>
+              <h3>{d.gorev}</h3>
+              <p class="yer">{d.alan}, <span>{d.yil}</span></p>
+              <ul>{d.isler.map((i) => <li>{i}</li>)}</ul>
+            </li>
+          ))}
+        </ol>
+      </section>
+      <section>
+        <h2>{m.profil.egitim}</h2>
+        <ol class="deneyim">
+          {egitim.map((e) => (
+            <li>
+              <h3>{e.ad}</h3>
+              <p class="yer">{e.okul}, <span>{e.yil}</span></p>
+              {e.not && <p>{e.not}</p>}
+            </li>
+          ))}
+        </ol>
+      </section>
+      <section>
+        <h2>{m.profil.teknoloji}</h2>
+        <dl class="teknoloji">
+          {teknoloji.map((t) => <div><dt>{t.ad}</dt><dd>{t.liste}</dd></div>)}
+        </dl>
+      </section>
+      <section>
+        <h2>{m.profil.birlikte}</h2>
+        <div>
+          <p>{m.profil.birlikteMetin}</p>
+          <p class="dugmeler">
+            <a class="dugme dolu" href={adres(dil, 'iletisim')}>{m.mesajYaz}</a>
+            <a class="dugme" href={adres(dil, 'hizmetler')}>{m.hizmetler}</a>
+          </p>
+          <p class="hesaplar">{SITE.hesaplar.map((h) => <a href={h.adres} rel="me">{h.ad}</a>)}</p>
+        </div>
+      </section>
+    </div>
+  </main>
+</Taban>

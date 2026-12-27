@@ -1,0 +1,78 @@
+---
+import { METIN, ikiDil, type Dil } from '../diller';
+import Taban from '../layouts/Taban.astro';
+import Sahne from '../sahne/Sahne.astro';
+import { SITE } from '../site';
+import { hizmetleriGetir } from '../yazilar';
+
+const { dil } = Astro.props as { dil: Dil };
+const m = METIN[dil];
+const f = m.form;
+const hizmetler = await hizmetleriGetir(dil);
+---
+
+<Taban {dil} karsilik={ikiDil('iletisim')} bolum="iletisim" baslik={m.iletisim} aciklama={m.iletisimAciklama}>
+  <Sahne mod="yuzey">
+  <main id="icerik" class="iletisim">
+    <h1>{m.iletisim}</h1>
+    <p class="sunum">{m.iletisimGiris}</p>
+    <form class="mektup" action={`mailto:${SITE.eposta}`} method="post" enctype="text/plain" data-kopyalandi={f.kopyalandi} data-kopyalanamadi={f.kopyalanamadi}>
+      <label for="ad">{f.ad}</label>
+      <input id="ad" name="ad" autocomplete="name" maxlength="80" required />
+      <label for="konu">{f.konu}</label>
+      <select id="konu" name="konu">
+        {hizmetler.map((h) => <option value={h.data.baslik} data-kod={h.data.kod}>{h.data.baslik}</option>)}
+        <option selected>{f.genel}</option>
+      </select>
+      <label for="mesaj">{f.mesaj}</label>
+      <textarea id="mesaj" name="mesaj" rows="7" maxlength="3000" required></textarea>
+      <button class="dugme dolu">{f.gonder}</button>
+      <p class="not">{f.not}</p>
+      <div class="acildi" role="status">
+        <div hidden>
+          <p>{f.acildi} <strong>{SITE.eposta}</strong></p>
+          <button class="dugme" type="button" data-kopya="">{f.metniKopyala}</button>
+        </div>
+      </div>
+      <div class="dogrudan">
+        <p>{m.dogrudan}</p>
+        <a class="eposta" href={`mailto:${SITE.eposta}`}>{SITE.eposta}</a>
+        <button class="dugme" type="button" data-kopya={SITE.eposta}>{m.kopyala}</button>
+      </div>
+    </form>
+  </main>
+  </Sahne>
+</Taban>
+
+<script>
+  import { mailto } from '../mail';
+
+  const form = document.querySelector<HTMLFormElement>('.mektup')!;
+  const konu = form.querySelector<HTMLSelectElement>('#konu')!;
+  const sonra = form.querySelector<HTMLElement>('.acildi > div')!;
+
+  // Hizmetler sayfasından gelindiyse konu seçili açılır.
+  const istenen = new URLSearchParams(location.search).get('konu');
+  const secenek = [...konu.options].find((o) => o.dataset.kod === istenen);
+  if (istenen && secenek) secenek.selected = true;
+
+  form.addEventListener('submit', (o) => {
+    o.preventDefault();
+    const v = Object.fromEntries(new FormData(form)) as Record<'ad' | 'konu' | 'mesaj', string>;
+    const metin = `${v.mesaj.trim()}\n\n${v.ad.trim()}`;
+    sonra.querySelector<HTMLElement>('[data-kopya]')!.dataset.kopya = metin;
+    sonra.hidden = false;
+    location.href = mailto(form.action.replace('mailto:', ''), `${v.konu}, ${v.ad.trim()}`, metin);
+  });
+
+  for (const d of document.querySelectorAll<HTMLButtonElement>('[data-kopya]')) {
+    const yazi = d.textContent!;
+    let bekle: ReturnType<typeof setTimeout>;
+    d.addEventListener('click', async () => {
+      const oldu = await navigator.clipboard.writeText(d.dataset.kopya!).then(() => true, () => false);
+      d.textContent = (oldu ? form.dataset.kopyalandi : form.dataset.kopyalanamadi)!;
+      clearTimeout(bekle);
+      bekle = setTimeout(() => (d.textContent = yazi), 2200);
+    });
+  }
+</script>

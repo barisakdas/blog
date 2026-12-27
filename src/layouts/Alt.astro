@@ -1,0 +1,46 @@
+---
+import { METIN, adres, type Dil } from '../diller';
+import { SITE, TANITIM } from '../site';
+import { cozumleriGetir } from '../yazilar';
+import Logo from './Logo.astro';
+
+const { dil } = Astro.props as { dil: Dil };
+const m = METIN[dil];
+const cozumler = await cozumleriGetir(dil);
+---
+
+<footer class="alt">
+  <svg class="kiyi" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="#8a5a34" d="M0 42C180 6 330 8 520 34s330 40 520 12 280-34 400-10v54H0Z" />
+    <path fill="#3b2016" d="M0 66c210-30 380-22 600-4s420 14 600-10 180-16 240-8v46H0Z" />
+  </svg>
+  <div class="alt-ic">
+    <div class="alt-soz">
+      <Logo />
+      <p class="alt-ad">{SITE.ad}</p>
+      <p>{TANITIM[dil].giris}</p>
+      <a class="dugme" href={adres(dil, 'iletisim')}>{m.mesajYaz}</a>
+    </div>
+    <nav aria-labelledby="alt-cozum">
+      <h2 id="alt-cozum">{m.cozumler}</h2>
+      {cozumler.map((c) => <a href={adres(dil, 'cozumler', `#${c.data.kod}`)}>{c.data.baslik}</a>)}
+    </nav>
+    <nav aria-labelledby="alt-site">
+      <h2 id="alt-site">{m.site}</h2>
+      <a href={adres(dil, 'hakkimda')}>{m.hakkimda}</a>
+      <a href={adres(dil, 'hizmetler')}>{m.hizmetler}</a>
+      <a href={adres(dil, 'cozumler')}>{m.cozumler}</a>
+      <a href={adres(dil, 'yazilar')}>{m.yazilar}</a>
+      <a href={adres(dil, 'iletisim')}>{m.iletisim}</a>
+      <a href={adres(dil, 'rss')}>RSS</a>
+    </nav>
+    <nav aria-labelledby="alt-hesap">
+      <h2 id="alt-hesap">{m.hesaplar}</h2>
+      {SITE.hesaplar.map((h) => <a href={h.adres} rel="me">{h.ad}</a>)}
+    </nav>
+  </div>
+  <div class="alt-son">
+    <p>© {new Date().getFullYear()} {SITE.ad}</p>
+    <a href="#tepe">{m.yuzeyeCik} <span aria-hidden="true">↑</span></a>
+  </div>
+</footer>

@@ -1,0 +1,14 @@
+---
+import { adres, ikiDil } from '../diller';
+import Taban from '../layouts/Taban.astro';
+import Sahne from '../sahne/Sahne.astro';
+---
+<Taban dil="tr" karsilik={ikiDil('ana')} cevrildi={false} baslik="Sayfa bulunamadı">
+  <Sahne mod="deniz">
+  <main id="icerik" class="kayip">
+    <h1>Sayfa bulunamadı</h1>
+    <p>Adres değişmiş ya da yazı kaldırılmış olabilir. <a href={adres('tr', 'yazilar')}>Yazılara dön</a></p>
+    <p lang="en">This page does not exist. The address may have changed. <a href={adres('en', 'yazilar')}>See all posts</a></p>
+  </main>
+  </Sahne>
+</Taban>

@@ -1,0 +1,68 @@
+---
+import '@fontsource-variable/roboto-serif/wdth.css';
+import '@fontsource-variable/roboto-serif/wght-italic.css';
+import '@fontsource-variable/schibsted-grotesk/wght.css';
+import '../styles/genel.css';
+import { DILLER, METIN, adres, type Dil } from '../diller';
+import { SITE, TANITIM, yol } from '../site';
+import Alt from './Alt.astro';
+import Ust from './Ust.astro';
+
+interface Props {
+  dil: Dil;
+  /** Bu sayfanın iki dildeki adresi. Çevirisi yoksa öteki dilin yazı listesi. */
+  karsilik: Record<Dil, string>;
+  /** Öteki dildeki sayfa gerçekten bunun çevirisi mi? */
+  cevrildi?: boolean;
+  bolum?: 'hakkimda' | 'hizmetler' | 'cozumler' | 'yazilar' | 'iletisim';
+  baslik?: string;
+  aciklama?: string;
+  yazi?: boolean;
+  kisi?: boolean;
+}
+const { dil, karsilik, cevrildi = true, bolum, baslik, aciklama = TANITIM[dil].aciklama, yazi = false, kisi = false } = Astro.props;
+const tamBaslik = baslik ? `${baslik} · ${SITE.ad}` : `${SITE.ad}, ${TANITIM[dil].unvan}`;
+const tam = (a: string) => new URL(a, Astro.site).href;
+const kisiVerisi = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: SITE.ad,
+  url: tam(adres(dil, 'ana')),
+  jobTitle: TANITIM[dil].unvan,
+  description: TANITIM[dil].giris,
+  sameAs: SITE.hesaplar.map((h) => h.adres),
+};
+---
+
+<!doctype html>
+<html lang={dil}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{tamBaslik}</title>
+    <meta name="description" content={aciklama} />
+    <meta name="theme-color" content="#f8ecd9" />
+    <meta property="og:title" content={baslik ?? tamBaslik} />
+    <meta property="og:description" content={aciklama} />
+    <meta property="og:type" content={yazi ? 'article' : 'website'} />
+    <meta property="og:locale" content={dil === 'tr' ? 'tr_TR' : 'en_GB'} />
+    <meta property="og:url" content={tam(Astro.url.pathname)} />
+    <meta property="og:image" content={tam(yol('paylasim.png'))} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href={tam(Astro.url.pathname)} />
+    {cevrildi && DILLER.map((d) => <link rel="alternate" hreflang={d} href={tam(karsilik[d])} />)}
+    <link rel="icon" type="image/svg+xml" href={yol('ikon.svg')} />
+    <link rel="icon" type="image/png" sizes="32x32" href={yol('ikon-32.png')} />
+    <link rel="apple-touch-icon" href={yol('apple-touch-icon.png')} />
+    <link rel="alternate" type="application/rss+xml" title={SITE.ad} href={adres(dil, 'rss')} />
+    {kisi && <script is:inline type="application/ld+json" set:html={JSON.stringify(kisiVerisi)} />}
+  </head>
+  <body id="tepe">
+    <a class="atla" href="#icerik">{METIN[dil].icerigeGec}</a>
+    <Ust {dil} {karsilik} {bolum} />
+    <slot />
+    <Alt {dil} />
+  </body>
+</html>

@@ -1,0 +1,17 @@
+---
+interface Props { mod: 'ana' | 'yazi' | 'deniz' | 'yuzey' }
+---
+
+<div class="gosteri" data-gosteri={Astro.props.mod}>
+  <div class="arka" aria-hidden="true"><div class="tutucu"><canvas></canvas></div></div>
+  <slot />
+</div>
+
+<script>
+  const kap = document.querySelector<HTMLElement>('[data-gosteri]');
+  if (kap)
+    import('./sahne')
+      .then((m) => m.sahneKur(kap))
+      // WebGL yoksa sayfa CSS'teki deniz rengiyle okunur.
+      .catch((hata) => console.warn('3D sahne açılamadı:', hata));
+</script>

@@ -1,0 +1,10 @@
+---
+import { DILLER, METIN, type Dil } from '../diller';
+interface Props { dil: Dil; karsilik: Record<Dil, string> }
+const { dil, karsilik } = Astro.props;
+---
+<div class="dil" role="group" aria-label={METIN[dil].dil}>
+  {DILLER.map((d) => (
+    <a href={karsilik[d]} hreflang={d} lang={d} aria-label={METIN[d].dilAdi} aria-current={d === dil ? 'true' : undefined}>{d.toUpperCase()}</a>
+  ))}
+</div>

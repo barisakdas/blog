@@ -1,0 +1,51 @@
+---
+/** Yazının konusunu gösteren kutu. Konunun simgesi yoksa yazının işareti yazılır. */
+interface Props { konu?: string; isaret: string }
+const { konu, isaret } = Astro.props;
+
+/** Üstten çapraz görünen levha: üst, sol ve sağ yüz. */
+const levha = (y: number, e: number, kalin: number, [ust, sol, sag]: string[]) => [
+  { d: `M32 ${y - e / 2}l${e} ${e / 2}-${e} ${e / 2}-${e}-${e / 2}z`, renk: ust },
+  { d: `M${32 - e} ${y}l${e} ${e / 2}v${kalin}l-${e}-${e / 2}z`, renk: sol },
+  { d: `M${32 + e} ${y}l-${e} ${e / 2}v${kalin}l${e}-${e / 2}z`, renk: sag },
+];
+const katlar = [
+  ...levha(43, 23, 5, ['#2f7d6b', '#1d5a4c', '#174a3f']),
+  ...levha(31, 23, 5, ['#e2a25a', '#b87a38', '#9a622a']),
+  ...levha(19, 23, 5, ['#ff7d50', '#cf4a22', '#a83218']),
+];
+const bilinen = ['mimari', 'yapay-zeka', 'bulut', 'oyun'].includes(konu ?? '');
+---
+
+<span class:list={['kart', bilinen && `kart-${konu}`]} aria-hidden="true">
+  {!bilinen ? isaret : (
+    <svg viewBox="0 0 64 64">
+      {konu === 'mimari' && katlar.map((k) => <path d={k.d} fill={k.renk} />)}
+      {konu === 'yapay-zeka' && (
+        <>
+          <path fill="#a83218" d="M14 15h36a6 6 0 0 1 6 6v20a6 6 0 0 1-6 6H33L21 58V47h-7a6 6 0 0 1-6-6V21a6 6 0 0 1 6-6z" />
+          <path fill="#fdf5e6" d="M14 10h36a6 6 0 0 1 6 6v20a6 6 0 0 1-6 6H33L21 53V42h-7a6 6 0 0 1-6-6V16a6 6 0 0 1 6-6z" />
+          <path fill="none" stroke="#3b2016" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d="m23 19-7 7 7 7M41 19l7 7-7 7M35 17l-6 18" />
+        </>
+      )}
+      {konu === 'bulut' && (
+        <>
+          <path fill="#ff9d78" d="m24 11 34 17-18 9L6 20z" />
+          <path fill="#e4572b" d="m6 20 34 17v20L6 40z" />
+          <path fill="#a83218" d="m40 37 18-9v20l-18 9z" />
+          <path fill="none" stroke="#a83218" stroke-width="2.4" d="M12 25.500v15M18 28.500v15M24 31.500v15M30 34.500v15M35.5 37.200v15" />
+          <path fill="none" stroke="#fdf5e6" stroke-width="2" d="M49 33v18M45.5 44v3M52.5 40.500v3" />
+        </>
+      )}
+      {konu === 'oyun' && (
+        <>
+          <path fill="#1d0f09" d="M19 21h26c8 0 12 6 13 15l1 9c.6 8-8 10-12 4l-4-6H21l-4 6c-4 6-12.6 4-12-4l1-9c1-9 5-15 13-15z" />
+          <path fill="#5c3a2a" d="M19 16h26c8 0 12 6 13 15l1 9c.6 8-8 10-12 4l-4-6H21l-4 6c-4 6-12.6 4-12-4l1-9c1-9 5-15 13-15z" />
+          <path fill="#fdf5e6" d="M18 21h5v4h4v5h-4v4h-5v-4h-4v-5h4z" />
+          <circle cx="42" cy="31" r="3.4" fill="#ff7d50" />
+          <circle cx="48" cy="24.5" r="3.4" fill="#5fae93" />
+        </>
+      )}
+    </svg>
+  )}
+</span>

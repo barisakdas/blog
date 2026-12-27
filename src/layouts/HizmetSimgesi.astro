@@ -1,0 +1,41 @@
+---
+/** Hizmetin maket tarzındaki simgesi. */
+const { kod } = Astro.props as { kod: string };
+const kutu = (x: number, y: number, e: number, h: number, [ust, sol, sag]: string[]) => [
+  { d: `M${x} ${y}l${e} ${e / 2}-${e} ${e / 2}-${e}-${e / 2}z`, renk: ust },
+  { d: `M${x - e} ${y + e / 2}l${e} ${e / 2}v${h}l-${e}-${e / 2}z`, renk: sol },
+  { d: `M${x + e} ${y + e / 2}l-${e} ${e / 2}v${h}l${e}-${e / 2}z`, renk: sag },
+];
+const TURUNCU = ['#ff7d50', '#cf4a22', '#a83218'], KARAMEL = ['#e2a25a', '#b87a38', '#9a622a'];
+const YESIL = ['#3f9a83', '#1d5a4c', '#174a3f'], KREM = ['#fffaf1', '#e3cfae', '#c9a878'];
+const PARCA: Record<string, ReturnType<typeof kutu>> = {
+  // var olan katların üstüne eklenen parça
+  'destekli-mimari': [...kutu(32, 34, 24, 5, YESIL), ...kutu(32, 23, 24, 5, KARAMEL), ...kutu(32, 8, 10, 9, TURUNCU)],
+  // çekirdeği baştan içinde olan yapı
+  'native-tasarim': [...kutu(32, 36, 24, 4, KARAMEL), ...kutu(32, 13, 13, 18, TURUNCU), ...kutu(14, 38, 5, 6, KREM), ...kutu(50, 38, 5, 6, KREM), ...kutu(32, 47, 5, 6, KREM)],
+  // birbirini izleyen adımlar
+  sdlc: [...kutu(32, 5, 10, 6, KREM), ...kutu(14, 21, 10, 6, KARAMEL), ...kutu(50, 21, 10, 6, TURUNCU), ...kutu(32, 37, 10, 6, YESIL)],
+  egitim: [],
+  danismanlik: [],
+};
+---
+<svg viewBox="0 0 64 64" aria-hidden="true">
+  {PARCA[kod]?.map((p) => <path d={p.d} fill={p.renk} />)}
+  {kod === 'sdlc' && <path fill="none" stroke="#6e4a38" stroke-width="2.6" stroke-linecap="round" d="M44 13l3 2M20 13l-3 2M47 38l-3 2M17 38l3 2" />}
+  {kod === 'egitim' && (
+    <>
+      <path fill="#b87a38" d="M16 44h5l-4 15h-5zM43 44h5l4 15h-5z" />
+      <path fill="#1d5a4c" d="M7 11h50v37H7z" /><path fill="#3f9a83" d="M7 7h50v37H7z" />
+      <path fill="none" stroke="#fffaf1" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d="m16 17 8 8-8 8M30 33h14" />
+    </>
+  )}
+  {kod === 'danismanlik' && (
+    <>
+      <path fill="#174a3f" d="M28 27h28a4 4 0 0 1 4 4v16a4 4 0 0 1-4 4h-4v9l-10-9H28a4 4 0 0 1-4-4V31a4 4 0 0 1 4-4z" />
+      <path fill="#3f9a83" d="M28 23h28a4 4 0 0 1 4 4v16a4 4 0 0 1-4 4h-4v9l-10-9H28a4 4 0 0 1-4-4V27a4 4 0 0 1 4-4z" />
+      <path fill="#a83218" d="M9 9h28a5 5 0 0 1 5 5v16a5 5 0 0 1-5 5H22L11 45V35H9a5 5 0 0 1-5-5V14a5 5 0 0 1 5-5z" />
+      <path fill="#ff7d50" d="M9 5h28a5 5 0 0 1 5 5v16a5 5 0 0 1-5 5H22L11 41V31H9a5 5 0 0 1-5-5V10a5 5 0 0 1 5-5z" />
+      <path fill="none" stroke="#fffaf1" stroke-width="3.6" stroke-linecap="round" d="M13 14h20M13 22h12" />
+    </>
+  )}
+</svg>

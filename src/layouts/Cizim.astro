@@ -1,0 +1,14 @@
+---
+/** Mimari çizim: katlar soldan sağa, dar ekranda yukarıdan aşağıya. */
+interface Props { katlar: { ad: string; kutular: string[]; vurgu?: boolean }[] }
+const { katlar } = Astro.props;
+---
+
+<ol class="cizim">
+  {katlar.map((k) => (
+    <li class:list={{ vurgu: k.vurgu }}>
+      <span class="cizim-ad">{k.ad}</span>
+      <ul>{k.kutular.map((b) => <li>{b}</li>)}</ul>
+    </li>
+  ))}
+</ol>
