@@ -27,6 +27,7 @@ a { color: inherit; text-underline-offset: 0.2em; }
 
 .dugme { display: inline-flex; align-items: center; min-height: 3rem; padding: 0 1.7rem; border: 1.5px solid currentColor; border-radius: 99px; background: none; color: inherit; cursor: pointer; font: 650 1rem/1 var(--sans); text-decoration: none; transition: background-color 0.18s, color 0.18s, border-color 0.18s; }
 .dugme.dolu { background: var(--koyu); border-color: var(--koyu); color: var(--krem); }
+.dugme.krem { background: var(--krem); border-color: var(--koyu); color: var(--koyu); }
 .dugme:hover { background: var(--turuncu); border-color: var(--turuncu); color: #2a1209; }
 
 /* --- üst çubuk: maketin katları gibi kalın kenarlı bir levha, sahnenin üstünde yüzer --- */
