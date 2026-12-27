@@ -70,7 +70,8 @@ a { color: inherit; text-underline-offset: 0.2em; }
 .tutucu::after { content: ''; position: absolute; inset: 0; opacity: var(--su, 0); background: linear-gradient(90deg, rgb(5 28 36 / 0.72), rgb(5 28 36 / 0.5) 34%, transparent 64%); }
 .gosteri > :not(.arka) { position: relative; z-index: 1; }
 .panel { min-height: 100vh; min-height: 100svh; display: flex; align-items: center; padding: calc(var(--ust) + 2rem) var(--kenar) 4rem; }
-.acilis { color: var(--koyu); }
+/* Ufuk ekranın %70'inde. Koyu yazı gökte biter, zemini dolu düğmeler denize inebilir. */
+.acilis { color: var(--koyu); align-items: flex-end; padding-top: var(--ust); padding-bottom: calc(33svh - 4.4rem); }
 /* Panellerin kendi üst boşluğu var, bağlantıyla gelince ekranı tam doldursunlar. */
 .panel { scroll-margin-top: calc(-1 * var(--ust)); }
 #soru { scroll-margin-top: 5rem; }
@@ -80,7 +81,7 @@ a { color: inherit; text-underline-offset: 0.2em; }
 .soz h1.yazildigi-gibi { text-transform: none; }
 .soz .orta { font-size: clamp(2.5rem, 5.4vw, 5.75rem); }
 .soz .uzun { font-size: clamp(2.2rem, 4.1vw, 4.25rem); }
-.acilis h1 { font-size: clamp(3.6rem, 9vw, 9.5rem); max-width: 5.2em; line-height: 1.1; }
+.acilis h1 { font-size: clamp(3.6rem, min(9vw, 14svh), 9.5rem); max-width: 5.2em; line-height: 1.1; }
 .soz h2 a { text-decoration: none; }
 .soz p { margin: 1.4rem 0 0; max-width: 36ch; font-size: 1.25rem; line-height: 1.5; }
 .soz > .dugme { margin-top: 2rem; }
@@ -271,7 +272,7 @@ a { color: inherit; text-underline-offset: 0.2em; }
   .soz .unvan { font-size: 1.2rem; }
   .panel { padding-top: calc(var(--ust) + 1rem); padding-bottom: 1rem; }
   .tutucu::after { background: linear-gradient(90deg, rgb(5 28 36 / 0.74), rgb(5 28 36 / 0.62) 55%, rgb(5 28 36 / 0.2)); }
-  .acilis { align-items: flex-start; padding-top: calc(var(--ust) + 1.5rem); }
+  .acilis { align-items: flex-start; padding-top: calc(var(--ust) + 1.5rem); padding-bottom: 1rem; }
   .soz { width: 100%; }
   /* Sağdaki dar sütun 3D maketin yeri, yazı oraya taşmaz. */
   [data-gosteri='ana'] .panel:not(.acilis, .son) .soz { width: calc(61vw - var(--kenar)); }
@@ -294,6 +295,26 @@ a { color: inherit; text-underline-offset: 0.2em; }
   .cizim > li + li::before { content: '↓'; left: 0; top: -1.5rem; width: 100%; }
   .profil section { grid-template-columns: 1fr; gap: 1.2rem; padding: 2.4rem 0; }
   .tanisma img { width: 11rem; }
+}
+
+/* Dik tablet: gemi yazının hizasına gelir, yazı onun üstünde kalır. */
+@media (min-width: 801px) and (orientation: portrait) {
+  .acilis { padding-bottom: 42svh; }
+}
+/* Kısa ekran: açılış yazısı ufkun üstüne sığsın diye sıkışır. */
+@media (max-height: 700px) and (min-width: 801px), (max-height: 600px) {
+  .acilis { padding-top: calc(var(--ust) + 0.4rem); }
+  .acilis h1 { font-size: clamp(2.6rem, 12svh, 5.25rem); line-height: 1.05; }
+  .acilis .soz p { margin-top: 0.7rem; max-width: 44ch; font-size: 1.1rem; line-height: 1.4; }
+  .acilis .soz .unvan + p { margin-top: 0.3rem; }
+  .acilis .soz .dugmeler { margin-top: 1.4rem; }
+}
+/* Yan çevrilmiş telefon: ad tek satır. */
+@media (max-height: 480px) and (min-width: 560px) {
+  .acilis { align-items: flex-start; padding-bottom: 1rem; }
+  .acilis .soz { width: 54%; }
+  .acilis h1 { max-width: none; font-size: 2.5rem; white-space: nowrap; }
+  .acilis .soz p { margin-top: 0.4rem; font-size: 1rem; line-height: 1.35; }
 }
 
 @media (prefers-reduced-motion: reduce) {
