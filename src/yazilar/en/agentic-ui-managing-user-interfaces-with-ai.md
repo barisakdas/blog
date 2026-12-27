@@ -8,7 +8,7 @@ ceviri: agentic-ui-yapay-zeka-ile-kullanici-arayuzlerinin-yonetimi
 
 How can we let AI interact with an application's screens and business operations while keeping the existing software architecture?
 
-![](../gorsel/agentic-ui-yapay-zeka-ile-kullanici-arayuzlerinin-yonetimi/1.webp)
+![](../gorsel/agentic-ui-managing-user-interfaces-with-ai/1.webp)
 
 Let's think about a company's order management application. Sales, stock, delivery and return processes are reached through separate screens. Every user has a different job and different access rights.
 
@@ -74,7 +74,7 @@ We can treat this form of interaction as Agentic UI.
 
 Agentic UI is an approach in which AI agents can interact with an application's user interface and direct the application's behaviour through defined capabilities.
 
-![](../gorsel/agentic-ui-yapay-zeka-ile-kullanici-arayuzlerinin-yonetimi/2.webp)
+![](../gorsel/agentic-ui-managing-user-interfaces-with-ai/2.webp)
 
 Depending on the user's request, an agent can move between existing screens, apply filters, prepare forms or start business operations the application supports.
 
@@ -96,7 +96,7 @@ The routing, state management, validation, authorization and business logic mech
 
 ## How does the Agentic UI architecture work?
 
-![](../gorsel/agentic-ui-yapay-zeka-ile-kullanici-arayuzlerinin-yonetimi/3.webp)
+![](../gorsel/agentic-ui-managing-user-interfaces-with-ai/3.webp)
 
 We need to turn the natural language request coming from the user into an operation that can be carried out in the application.
 
@@ -743,7 +743,7 @@ The AI having selected an operation and the application having carried it out su
 
 When researching this architecture, we come across protocols that are related to each other but meet different needs.
 
-![](../gorsel/agentic-ui-yapay-zeka-ile-kullanici-arayuzlerinin-yonetimi/4.webp)
+![](../gorsel/agentic-ui-managing-user-interfaces-with-ai/4.webp)
 
 It would not be right to use the concept of Agentic UI as a synonym for any one of these protocols.
 
