@@ -4,13 +4,12 @@ import { SITE } from '../site';
 import DilSecimi from './Dil.astro';
 import Logo from './Logo.astro';
 
-interface Props { dil: Dil; karsilik: Record<Dil, string>; bolum?: 'hakkimda' | 'hizmetler' | 'cozumler' | 'yazilar' | 'iletisim' }
+interface Props { dil: Dil; karsilik: Record<Dil, string>; bolum?: 'hakkimda' | 'hizmetler' | 'yazilar' | 'iletisim' }
 const { dil, karsilik, bolum } = Astro.props;
 const m = METIN[dil];
 const baglar = [
   { ad: m.hakkimda, adres: adres(dil, 'hakkimda'), burada: bolum === 'hakkimda' },
   { ad: m.hizmetler, adres: adres(dil, 'hizmetler'), burada: bolum === 'hizmetler' },
-  { ad: m.cozumler, adres: adres(dil, 'cozumler'), burada: bolum === 'cozumler' },
   { ad: m.yazilar, adres: adres(dil, 'yazilar'), burada: bolum === 'yazilar' },
 ];
 ---

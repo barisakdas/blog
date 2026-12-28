@@ -11,14 +11,14 @@ cizim:
   - { ad: Azure AI Foundry, kutular: [Dil modelleri] }
 ---
 
-### Sorun
+#### Sorun
 
 Her ekip dil modeline kendi anahtarıyla bağlanırsa kimin hangi modeli kullandığı görülmez. Erişim kuralları da her uygulamada yeniden yazılır.
 
-### Çözüm
+#### Çözüm
 
 Azure API Management üzerinde merkezi bir AI Gateway kurdum. Modeller Azure AI Foundry'de çalışıyor, ekipler ve ajanlar onlara AI Gateway üzerinden erişiyor.
 
-### Sonuç
+#### Sonuç
 
 Model erişim kuralları tek yerden yönetiliyor. Ekipler de ajanlar da modellere aynı noktadan bağlanıyor.

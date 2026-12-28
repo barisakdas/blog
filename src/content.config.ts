@@ -37,7 +37,7 @@ const paneller = defineCollection({
   loader: glob({ base: './src/paneller', pattern: '{tr,en}/*.md' }),
   schema: z.object({
     /** Bölümün anlattığı sayfa. Başlık ve bağlantılar buna göre gelir. */
-    sayfa: z.enum(['hakkimda', 'hizmetler', 'cozumler', 'yazilar', 'iletisim']),
+    sayfa: z.enum(['hakkimda', 'hizmetler', 'yazilar', 'iletisim']),
     isaret: z.coerce.string().max(4),
   }),
 });
@@ -65,12 +65,12 @@ const hizmetler = defineCollection({
   }),
 });
 
-/** Çözümler sayfası. Dosya adının başındaki sayı sırayı belirler. */
+/** Hizmetler sayfasında ilgili hizmetin altındaki örnek çözümler. Dosya adının başındaki sayı sırayı belirler. */
 const cozumler = defineCollection({
   loader: glob({ base: './src/cozumler', pattern: '{tr,en}/*.md' }),
   schema: z.object({
     baslik: z.string(),
-    /** İki dilde aynıdır, bağlantıda görünür: /cozumler/#ai-gateway */
+    /** İki dilde aynıdır, bağlantıda görünür: /hizmetler/#ai-gateway */
     kod: z.string(),
     /** İlgili hizmetin `kod` alanı. */
     hizmet: z.string(),

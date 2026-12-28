@@ -11,14 +11,14 @@ cizim:
   - { ad: Azure AI Foundry, kutular: [Language models] }
 ---
 
-### Problem
+#### Problem
 
 When every team connects to a language model with its own key, nobody can see who uses which model. The access rules also get rewritten in every application.
 
-### Solution
+#### Solution
 
 I set up a central AI Gateway on Azure API Management. The models run on Azure AI Foundry, and teams and agents reach them through it.
 
-### Result
+#### Result
 
 The rules for model access live in one place. Teams and agents connect to the models at the same point.

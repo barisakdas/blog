@@ -4,16 +4,15 @@ import { METIN, adres, ikiDil, type Dil } from '../diller';
 import Taban from '../layouts/Taban.astro';
 import Sahne from '../sahne/Sahne.astro';
 import { SITE, TANITIM } from '../site';
-import { cozumleriGetir, hizmetleriGetir, panelleriGetir, yazilariGetir } from '../yazilar';
+import { hizmetleriGetir, panelleriGetir, yazilariGetir } from '../yazilar';
 
 const { dil } = Astro.props as { dil: Dil };
 const m = METIN[dil];
-const [yazilar, hizmetler, cozumler] = await Promise.all([yazilariGetir(dil), hizmetleriGetir(dil), cozumleriGetir(dil)]);
+const [yazilar, hizmetler] = await Promise.all([yazilariGetir(dil), hizmetleriGetir(dil)]);
 /** Her bölümün altındaki bağlantılar ve sayfaya götüren düğme. */
 const BOLUM = {
   hakkimda: { dugme: m.dahaFazla, liste: [] },
   hizmetler: { dugme: m.hizmetlereBak, liste: hizmetler.map((h) => ({ ad: h.data.baslik, adres: adres(dil, 'hizmetler', `#${h.data.kod}`) })) },
-  cozumler: { dugme: m.cozumlereBak, liste: cozumler.map((c) => ({ ad: c.data.baslik, adres: adres(dil, 'cozumler', `#${c.data.kod}`) })) },
   yazilar: { dugme: yazilar.length > 0 && m.butunYazilardaAra, liste: yazilar.slice(0, 3).map((y) => ({ ad: y.baslik, adres: y.adres })) },
   iletisim: { dugme: m.mesajYaz, liste: [{ ad: SITE.eposta, adres: `mailto:${SITE.eposta}` }, ...SITE.hesaplar.slice(0, 1)] },
 };

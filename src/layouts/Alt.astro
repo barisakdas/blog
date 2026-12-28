@@ -1,12 +1,12 @@
 ---
 import { METIN, adres, type Dil } from '../diller';
 import { SITE, TANITIM } from '../site';
-import { cozumleriGetir } from '../yazilar';
+import { hizmetleriGetir } from '../yazilar';
 import Logo from './Logo.astro';
 
 const { dil } = Astro.props as { dil: Dil };
 const m = METIN[dil];
-const cozumler = await cozumleriGetir(dil);
+const hizmetler = await hizmetleriGetir(dil);
 ---
 
 <footer class="alt">
@@ -21,15 +21,14 @@ const cozumler = await cozumleriGetir(dil);
       <p>{TANITIM[dil].giris}</p>
       <a class="dugme" href={adres(dil, 'iletisim')}>{m.mesajYaz}</a>
     </div>
-    <nav aria-labelledby="alt-cozum">
-      <h2 id="alt-cozum">{m.cozumler}</h2>
-      {cozumler.map((c) => <a href={adres(dil, 'cozumler', `#${c.data.kod}`)}>{c.data.baslik}</a>)}
+    <nav aria-labelledby="alt-hizmet">
+      <h2 id="alt-hizmet">{m.hizmetler}</h2>
+      {hizmetler.map((h) => <a href={adres(dil, 'hizmetler', `#${h.data.kod}`)}>{h.data.baslik}</a>)}
     </nav>
     <nav aria-labelledby="alt-site">
       <h2 id="alt-site">{m.site}</h2>
       <a href={adres(dil, 'hakkimda')}>{m.hakkimda}</a>
       <a href={adres(dil, 'hizmetler')}>{m.hizmetler}</a>
-      <a href={adres(dil, 'cozumler')}>{m.cozumler}</a>
       <a href={adres(dil, 'yazilar')}>{m.yazilar}</a>
       <a href={adres(dil, 'iletisim')}>{m.iletisim}</a>
       <a href={adres(dil, 'rss')}>RSS</a>

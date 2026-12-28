@@ -61,7 +61,7 @@ Menüdeki sayfaların her biri için bir bölüm var, metinleri `src/paneller/tr
 - Ad, unvan, açılış cümlesi, hesap bağlantıları: `src/site.ts`
 - Hakkımda sayfası: `src/hakkimda/tr.md` ve `src/hakkimda/en.md`. Deneyim, eğitim ve teknolojiler dosyanın başındaki alanlarda, fotoğraf aynı klasörde
 - Hizmetler: `src/hizmetler/tr` ve `src/hizmetler/en`. `kod` alanı iki dilde aynı olmalı, simge ve iletişim formundaki konu ona göre seçilir
-- Çözümler: `src/cozumler/tr` ve `src/cozumler/en`. `cizim` alanı mimari çizimi oluşturur, `vurgu: true` olan kat turuncu görünür
+- Örnek çözümler: `src/cozumler/tr` ve `src/cozumler/en`. Hizmetler sayfasında, `hizmet` alanındaki hizmetin altında görünür. `cizim` alanı mimari çizimi oluşturur, `vurgu: true` olan kat turuncu görünür
 - İletişim adresi: `src/site.ts` içindeki `eposta`. Site sunucusuz olduğu için form ziyaretçinin mail uygulamasını hazır metinle açar
 - Düğme ve menü yazıları, sayfa adresleri: `src/diller.ts`
 - Logo: `src/logo.svg`. Değiştirince `node araclar/gorseller.mjs` ikonları ve paylaşım görselini yeniden üretir (Chrome gerekir)

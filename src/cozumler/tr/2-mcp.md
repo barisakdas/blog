@@ -12,14 +12,14 @@ cizim:
   - { ad: Kurumsal sistemler, kutular: [ERP, Diğer sistemler] }
 ---
 
-### Sorun
+#### Sorun
 
 Her sohbet aracını her kurumsal sisteme ayrı ayrı bağlamak gerekirse, iki taraf da büyüdükçe yazılacak entegrasyon sayısı katlanır.
 
-### Çözüm
+#### Çözüm
 
 MCP standardına uyan genel bir entegrasyon platformu geliştirdim. Sohbet araçları kurumsal sistemlerle aynı protokol üzerinden konuşuyor. Erişim AI Gateway üzerinden, güvenli biçimde sağlanıyor.
 
-### Sonuç
+#### Sonuç
 
 Şirket içindeki ve dışındaki araçlar kurumsal sistemlerle çalışabiliyor. Şimdi ERP sistemlerini konuşarak kullanmayı sağlayan asistanlar üzerinde çalışıyorum.

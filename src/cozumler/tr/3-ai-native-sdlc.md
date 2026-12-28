@@ -12,14 +12,14 @@ cizim:
   - { ad: CI/CD, kutular: [Test, Dağıtım] }
 ---
 
-### Sorun
+#### Sorun
 
 Her geliştirici AI araçlarını kendi yöntemiyle kullanırsa çıkan kod ekipten ekibe değişir. Ajan şirketin mimari kurallarını bilmez, aynı düzeltmeler her incelemede yeniden istenir.
 
-### Çözüm
+#### Çözüm
 
 Backend, frontend ve mobil ekipler için AI ile geliştirme standartlarını hazırlıyorum. Standartlar, ajanların doğrudan kullanabildiği kurallar ve skill'ler olarak yazılıyor. Ajan kodu bu kurallara göre üretiyor, son onayı geliştirici veriyor.
 
-### Bugünkü durum
+#### Bugünkü durum
 
 Çalışma sürüyor. Eski projelerini dönüştüren ekiplere de aynı kurallar, skill'ler ve ajanlarla yol gösteriyorum.

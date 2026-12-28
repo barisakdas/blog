@@ -10,14 +10,14 @@ cizim:
   - { ad: Azure Kubernetes Service, kutular: [Mikroservis, Mikroservis, Mikroservis, Mikroservis], vurgu: true }
 ---
 
-### Sorun
+#### Sorun
 
 Monolit bir uygulamada küçük bir değişiklik için bile bütün uygulamayı yeniden dağıtmak gerekir. Parçalar ayrı ayrı ölçeklenemez.
 
-### Çözüm
+#### Çözüm
 
 En az üç eski sistem, Azure Kubernetes Service üzerinde çalışan mikroservislere dönüştürüldü. Bunlardan biri tek başına en az dört servise ayrıldı. Dönüşümlerden birini baştan sona ben yönettim, geliştirmede yapay zekâdan yararlandım.
 
-### Sonuç
+#### Sonuç
 
 Baştan sona yönettiğim sistem canlıda. Kalan eski projelerde ekiplere kurumsal standartlar, skill'ler ve ajanlarla yol gösteriyorum.

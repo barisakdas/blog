@@ -1,4 +1,5 @@
 ---
-import Cozumler from '../../sayfalar/Cozumler.astro';
+import { METIN, adres } from '../../diller';
+import Tasindi from '../../layouts/Tasindi.astro';
 ---
-<Cozumler dil="en" />
+<Tasindi dil="en" hedef={adres('en', 'hizmetler')} ad={METIN.en.hizmetler} />

@@ -9,8 +9,12 @@ import { hizmetleriGetir, cozumleriGetir } from '../yazilar';
 
 const { dil } = Astro.props as { dil: Dil };
 const m = METIN[dil];
-const cozumler = await cozumleriGetir(dil);
-const hizmetler = await Promise.all((await hizmetleriGetir(dil)).map(async (h) => ({ ...h.data, Content: (await render(h)).Content })));
+const cozumler = await Promise.all((await cozumleriGetir(dil)).map(async (c) => ({ ...c.data, Content: (await render(c)).Content })));
+const hizmetler = await Promise.all((await hizmetleriGetir(dil)).map(async (h) => ({
+  ...h.data,
+  Content: (await render(h)).Content,
+  cozumler: cozumler.filter((c) => c.hizmet === h.data.kod),
+})));
 ---
 
 <Taban {dil} karsilik={ikiDil('hizmetler')} bolum="hizmetler" baslik={m.hizmetler} aciklama={m.hizmetAciklama}>
@@ -27,12 +31,33 @@ const hizmetler = await Promise.all((await hizmetleriGetir(dil)).map(async (h) =
       {hizmetler.map(({ Content, ...h }) => (
         <article id={h.kod}>
           <div class="hizmet-ad"><HizmetSimgesi kod={h.kod} /><h2>{h.baslik}</h2></div>
-          <div class="sunum"><Content /></div>
-          <Cizim katlar={[{ ad: m.kapsam, kutular: h.kapsam }]} />
-          <div class="hizmet-alt">
-            <a class="dugme dolu" href={adres(dil, 'iletisim', `?konu=${h.kod}`)} aria-label={`${m.bunuKonusalim}: ${h.baslik}`}>{m.bunuKonusalim}</a>
-            {cozumler.filter((i) => i.data.hizmet === h.kod).map((i) => <p class="ornek">{m.ornekIs}: <a href={adres(dil, 'cozumler', `#${i.data.kod}`)}>{i.data.baslik}</a></p>)}
+          <div class="hizmet-ust">
+            <div>
+              <div class="sunum"><Content /></div>
+              <a class="dugme dolu" href={adres(dil, 'iletisim', `?konu=${h.kod}`)} aria-label={`${m.bunuKonusalim}: ${h.baslik}`}>{m.bunuKonusalim}</a>
+            </div>
+            <div class="kapsam">
+              <h3>{m.kapsam}</h3>
+              <ul>{h.kapsam.map((k) => <li>{k}</li>)}</ul>
+            </div>
           </div>
+          {h.cozumler.map(({ Content: Anlatim, ...c }) => (
+            <section class="ornek" id={c.kod} aria-labelledby={`${c.kod}-ad`}>
+              <h3 id={`${c.kod}-ad`}><span>{m.ornekIs}</span> {c.baslik}</h3>
+              <p>{c.ozet}</p>
+              <Cizim katlar={c.cizim} />
+              <details>
+                <summary>{m.nasilYaptim}<span class="gizli">: {c.baslik}</span></summary>
+                <div class="is-govde">
+                  <div><Anlatim /></div>
+                  <dl>
+                    <div><dt>{m.isRol}</dt><dd>{c.rol}</dd></div>
+                    <div><dt>{m.profil.teknoloji}</dt><dd>{c.teknoloji}</dd></div>
+                  </dl>
+                </div>
+              </details>
+            </section>
+          ))}
         </article>
       ))}
       <article>
