@@ -33,7 +33,7 @@ Dapr burada mesajları “pull” etmez. Yani sürekli sorgulayıp “yeni mesaj
 
 Bu modelin güzel tarafı şu:
 
-- **Retry**: Mesaj işlenemezse otomatik yeniden gönderilir.
+- **Retry**: Mesaj işlenemezse, tanımladığınız politikaya göre yeniden gönderilir.
 - **At-least-once delivery**: Mesaj en az bir kez ulaşır; bunu garantiler.
 - **Durable subscription** (broker destekliyorsa): Mesajlar kaybolmaz.
 - **Dilimleme (Partitioning)** ve **Consumer Group** gibi gelişmiş özellikler, ilgili bileşenin yetenekleriyle birlikte gelir (Kafka gibi).
@@ -71,7 +71,7 @@ kubectl create namespace dapr-system
 helm upgrade --install dapr dapr/dapr --version=1.15 --namespace dapr-system --create-namespace --set global.tag=1.15.5-mariner --wait
 ```
 
-`global.ha.enabled=true` parametresi, Dapr bileşenlerinin yüksek erişilebilirlikli (HA) olarak kurulmasını sağlar. Prod ortamlar için önerilir.
+Bu komuta `--set global.ha.enabled=true` parametresini eklerseniz Dapr bileşenleri yüksek erişilebilirlikli (HA) olarak kurulur. Prod ortamlar için önerilir.
 
 ### 4. Pod’ların durumunu kontrol edin:
 
@@ -83,7 +83,7 @@ Tüm `dapr-*` pod’larının `Running` olması gerekir.
 
 ### 5. Uygulama Pod’larında Sidecar Entegrasyonu
 
-Dapr, uygulama pod’larının yanına otomatik olarak sidecar enjekte etmez. Bunun için her uygulama ayrı olarak Dapr ile başlatılmalıdır. Örnek bir deployment:
+Dapr, her uygulama pod’una kendiliğinden sidecar eklemez. Hangi uygulamaların Dapr kullanacağını, deployment tanımına eklediğiniz anotasyonlarla belirtirsiniz. Örnek bir deployment:
 
 ```yaml
 apiVersion: apps/v1
@@ -131,7 +131,7 @@ spec:
   type: pubsub.rabbitmq
   version: v1
   metadata:
-    - name: host
+    - name: connectionString
       value: "amqp://{rabbit_user}:{rabbit_password}@rabbitmq.{your_rabbitmq_namespace}.svc.cluster.local:5672"
     - name: durable
       value: "true"
@@ -144,14 +144,14 @@ spec:
 ## Dikkat Edilmesi Gereken Noktalar:
 
 - `metadata.name`: Pub/Sub yapılandırmanızın adı. Uygulamanız bu ismi kullanarak mesaj yayınlar. Bu yüzden bu ismi direkt *pubsub* yapabilirsiniz.
-- `host`: RabbitMQ servisine iç Kubernetes DNS adı ile erişim sağlanır.
+- `connectionString`: RabbitMQ servisine iç Kubernetes DNS adı ile erişim sağlanır.
 - `namespace`: Bu component yalnızca belirtilen namespace altındaki Dapr uygulamaları tarafından kullanılabilir.
 - `durable`, `autoAck` gibi parametreler doğrudan RabbitMQ ayarlarını etkiler.
 
-> `*components*` *dosyasını Dapr’a tanıtmak için uygulamanızı aşağıdaki gibi başlatmalısınız:*
+> `components` *klasörünü Dapr’a tanıtmak için uygulamanızı aşağıdaki gibi başlatmalısınız:*
 
 ```shell
-dapr run --app-id myapp --app-port 5000 --components-path ./components dotnet run
+dapr run --app-id myapp --app-port 5000 --resources-path ./components -- dotnet run
 ```
 
 Kubernetes ortamında bu komponenti tanıtmak için ise:
@@ -160,13 +160,13 @@ Kubernetes ortamında bu komponenti tanıtmak için ise:
 kubectl apply -f components/rabbitmq-pubsub.yaml
 ```
 
-> *Bu dosya,* `*dapr-system*` *namespace’i altındaki Dapr operatörü tarafından algılanır ve kullanılmaya başlanır.*
+> *Bu dosya,* `dapr-system` *namespace’i altındaki Dapr operatörü tarafından algılanır ve kullanılmaya başlanır.*
 
 Artık bu komponent yüklendikten sonra, uygulamalarınız `pubsub` ismini kullanarak mesaj gönderebilir veya abone olabilir.
 
 ## 🚀 .NET ile Dapr Üzerinden Mesaj Gönderme
 
-Dapr sayesinde, herhangi bir mesajlaşma kütüphanesi kurmadan sadece HTTP üzerinden mesaj gönderebilirsiniz. Aşağıda .NET 8 ile bir mesajı belirli bir topic’e nasıl göndereceğinizi adım adım gösteriyoruz.
+Dapr sayesinde, herhangi bir mesajlaşma kütüphanesi kurmadan sadece HTTP üzerinden mesaj gönderebilirsiniz. Aşağıda .NET 9 ile bir mesajı belirli bir topic’e nasıl göndereceğinizi adım adım gösteriyoruz.
 
 ### Örnek Senaryo:
 
@@ -280,12 +280,12 @@ public record OrderMessage(Guid OrderId, string ProductName, int Quantity, doubl
 
 Bu noktada birçok kişi şu soruyu sorabilir: “Dapr mesajı benim endpoint’ime nasıl gönderiyor?” Bu sürecin mimari olarak nasıl işlediğini bilmek, özellikle ilk kez Dapr kullananlar için kritik önemdedir.
 
-Dapr’ın her servisin yanında çalışan bir **sidecar** bileşeni vardır. Bu sidecar, hem mesaj göndermek hem de almak için kullanılır. Consumer (abonelik yapan) servis çalıştığında, startup sırasında `MapSubscribeHandler()` metodu sayesinde Dapr sidecar ile bir protokol üzerinden (gRPC veya HTTP) iletişim kurar ve "ben şu şu konulara aboneyim" bilgisini gönderir.
+Dapr’ın her servisin yanında çalışan bir **sidecar** bileşeni vardır. Bu sidecar, hem mesaj göndermek hem de almak için kullanılır. Consumer (abonelik yapan) servis çalıştığında, `MapSubscribeHandler()` metodu sayesinde abonelik listesini `/dapr/subscribe` adresinden sunar. Sidecar açılışta bu adresi çağırır ve "ben şu şu konulara aboneyim" bilgisini buradan okur.
 
 Arka planda şu adımlar gerçekleşir:
 
 1. Uygulamanız başlatıldığında, `MapSubscribeHandler()` fonksiyonu üzerinden tüm `[Topic]` attribute'ları taranır.
-2. Bu abonelik bilgisi sidecar’a otomatik olarak bildirilir.
+2. Sidecar, `/dapr/subscribe` adresini çağırarak bu abonelik bilgisini ister.
 3. Sidecar da bu bilgiyi alır ve pubsub component’ine kaydolur.
 4. Kuyruktan yeni bir mesaj geldiğinde sidecar bunu HTTP POST ile sizin belirttiğiniz endpoint’e iletir.
 
@@ -301,7 +301,7 @@ Bu mimari sayesinde:
 
 Sonuç olarak, sadece bir attribute yazarak tüm bu altyapı sizin yerinize kurulmuş olur. Bu da Dapr’ı üretim ortamları için oldukça güçlü ve geliştirici dostu hale getirir.
 
-- Bağlantı yönetimi ve yeniden deneme (retry) mekanizmaları otomatik gelir.
+- Bağlantı yönetimi otomatik gelir, yeniden deneme (retry) kuralları koda dokunmadan yapılandırılır.
 - Servis yeniden başlasa bile Dapr, mesajı kuyruktan alıp yeniden yönlendirir.
 - Kuyruk arayüzüyle ya da mesaj sistemi client’ıyla uğraşmak zorunda kalmazsınız.
 
@@ -357,43 +357,53 @@ Biraz daha derine inelim mi?
 
 ## 🔁 Retry, Timeout ve Dead-letter Yapılandırmaları: Mesaj İşlenemezse Ne Olur?
 
-Peki ya mesajlarınız işlenemezse? Örneğin consumer servisiniz anlık olarak çöktü, veri yapısı beklenenden farklıydı veya veri tabanı geçici olarak devre dışıydı. İşte bu noktada Dapr’ın sunduğu otomatik retry ve hata senaryosu yönetimi devreye giriyor.
+Peki ya mesajlarınız işlenemezse? Örneğin consumer servisiniz anlık olarak çöktü, veri yapısı beklenenden farklıydı veya veri tabanı geçici olarak devre dışıydı. İşte bu noktada Dapr’ın sunduğu retry ve hata senaryosu yönetimi devreye giriyor.
 
 ### Retry Mekanizması
 
-Dapr, varsayılan olarak mesajlarınızı **at-least-once** (en az bir kez) garantisiyle iletmeye çalışır. Eğer uygulamanız mesajı başarılı şekilde işleyemez ve HTTP 200 dışında bir cevap dönerse, Dapr bu mesajı **otomatik olarak yeniden gönderir**.
+Dapr, mesajlarınızı **at-least-once** (en az bir kez) garantisiyle iletmeye çalışır. Uygulamanız 2xx dönerse mesaj işlenmiş sayılır. 404 dönerse hata loglanır ve mesaj **düşürülür**, diğer cevaplarda ise mesaj yeniden denenmek üzere işaretlenir.
 
 ### Retry Süresi ve Sayısı
 
-Bazı bileşenlerde (özellikle RabbitMQ ve Kafka) `metadata` alanına aşağıdaki gibi parametreler vererek deneme politikalarını özelleştirebilirsiniz:
+RabbitMQ bileşeninin kendi içinde ayrıntılı bir deneme stratejisi yoktur. Kaç kez ve ne aralıkla deneneceğini bir `Resiliency` tanımıyla belirlersiniz:
 
 ```yaml
-- name: backOffInitialInterval
-    value: "500ms"
-  - name: backOffMaxInterval
-    value: "15s"
-  - name: maxRetries
-    value: "5"
+apiVersion: dapr.io/v1alpha1
+kind: Resiliency
+metadata:
+  name: myresiliency
+spec:
+  policies:
+    retries:
+      pubsubRetry:
+        policy: exponential
+        maxInterval: 15s
+        maxRetries: 5
+  targets:
+    components:
+      pubsub:
+        inbound:
+          retry: pubsubRetry
 ```
 
 Bu örnekle:
 
-- İlk başarısız denemeden sonra 500ms beklenir.
-- Her denemede bekleme süresi artar.
+- Kural, `pubsub` bileşeninden gelen mesajlara uygulanır.
+- Denemeler arasındaki bekleme süresi giderek artar, en fazla 15 saniyeye çıkar.
 - En fazla 5 defa yeniden denenir.
 
 ### Dead-letter Queue (DLQ)
 
-Yukarıdaki denemeler başarısız olursa mesaj ne olur? İşte burada devreye **dead-letter queue** (ölü mektup kuyruğu) girer. Dapr, desteklenen sistemlerde (örn. RabbitMQ, Azure Service Bus) başarısız mesajları özel bir DLQ kuyruğuna taşıyabilir.
+Yukarıdaki denemeler başarısız olursa mesaj ne olur? İşte burada devreye **dead-letter queue** (ölü mektup kuyruğu) girer. Aboneliğinizde bir dead-letter topic belirtirseniz Dapr, işlenemeyen mesajları oraya taşır. Bu özellik bütün pub/sub bileşenleriyle çalışır. Deneme politikası tanımlamadıysanız başarısız mesaj beklemeden DLQ’ya gider.
 
-RabbitMQ için örnek DLQ parametresi:
+`orders` aboneliği için işlenemeyen mesajları `poisonMessages` konusuna gönderen örnek:
 
-```yaml
-- name: deadLetterExchange
-    value: "dlx-exchange"
+```csharp
+[Topic("pubsub", "orders", "poisonMessages", false)]
+[HttpPost("/orders")]
 ```
 
-Bu sayede kritik sistemlerde işlenemeyen mesajlar kaybolmaz. Sonradan manuel ya da otomatik olarak işlenmek üzere saklanır.
+Bu sayede kritik sistemlerde işlenemeyen mesajlar kaybolmaz. `poisonMessages` konusuna abone olan bir endpoint yazarak onları sonradan manuel ya da otomatik olarak işleyebilirsiniz.
 
 > *🎯 Gerçek hayat senaryosu: Mesajda hatalı kullanıcı ID’si varsa, DLQ kuyruğuna düşen bu mesajlar kontrol edilip geri alınabilir.*
 
@@ -401,39 +411,40 @@ Bu sayede kritik sistemlerde işlenemeyen mesajlar kaybolmaz. Sonradan manuel ya
 
 Dapr’da mesajlar sadece bir topic’e göre yönlendirilmek zorunda değil. Eğer gelen mesajların içinde ayırt edici bilgiler varsa — örneğin `type`, `country`, `role` gibi – bu bilgileri kullanarak mesajları farklı endpoint'lere yönlendirebilirsiniz. Bu özellik, özellikle aynı topic üzerinde farklı senaryoları yönettiğiniz sistemlerde büyük kolaylık sağlar.
 
-Düşünün ki bir `orders` konusuna gelen bazı mesajlar VIP müşterilere ait, bazıları ise Türkiye'den gelen siparişler. Normalde tüm bu mesajlar tek bir endpoint'e düşerdi ve siz uygulama içinde if-else bloklarıyla neyi nasıl işleyeceğinizi çözmeye çalışırdınız. Ancak Dapr ile bu mesajları ayırmak artık konfigürasyon dosyasına bir-iki satır eklemek kadar kolay.
+Düşünün ki bir `orders` konusuna gelen bazı mesajlar VIP müşterilere ait, bazıları ise Türkiye'den gelen siparişler. Normalde tüm bu mesajlar tek bir endpoint'e düşerdi ve siz uygulama içinde if-else bloklarıyla neyi nasıl işleyeceğinizi çözmeye çalışırdınız. Ancak Dapr ile bu mesajları ayırmak artık birkaç satırlık bir tanım yazmak kadar kolay.
 
-Yapmanız gereken şey, pubsub component tanımınıza basit bir `routing` bölümü eklemek. Bu bölümde hangi mesajın hangi alana göre hangi route’a yönlendirileceğini tanımlıyorsunuz. Örneğin, `event.type == 'vip'` mesajları `/orders/vip` endpoint'ine yönlenirken, `event.country == 'TR'` olanlar `/orders/tr` adresine gelir. Hiçbir kuralla eşleşmeyen mesajlar ise `default` olarak belirttiğiniz route’a gider.
+Yapmanız gereken şey, konuya nasıl abone olduğunuzu anlatan bir `Subscription` tanımı yazmak. Bu tanımın `routes` bölümünde hangi mesajın hangi alana göre hangi route’a yönlendirileceğini belirtiyorsunuz. Örneğin, `event.type == 'vip'` mesajları `/orders/vip` endpoint'ine yönlenirken, `event.data.country == 'TR'` olanlar `/orders/tr` adresine gelir. Hiçbir kuralla eşleşmeyen mesajlar ise `default` olarak belirttiğiniz route’a gider.
 
 Bu yapı sayesinde tek bir topic’ten yayınlanan ama içerikleri farklı olan mesajları ilgili mikroservise ya da mikroservis içerisindeki ilgili HTTP endpoint’e dağıtabilirsiniz. Böylece hem kodunuzu sadeleştirirsiniz hem de mesaj yönlendirme mantığını merkezi olarak yönetmiş olursunuz.
 
 > *Gerçek dünyada bu yapı, örneğin kampanyaya özel siparişler, belirli ülkeye ait işlemler ya da özel kullanıcı segmentlerine göre işleme senaryolarında çok işinize yarar.*
 
-Mesaj yapınızın `CloudEvent` formatında olması gerektiğini unutmayın. Bu filtreleme işlemi mesajın içeriğine doğrudan bakarak çalışır. JSON formatlı mesajlarda `event.type`, `event.source` gibi alanlar üzerinden filtreleme yapılabilir.
+Mesaj yapınızın `CloudEvent` formatında olması gerektiğini unutmayın. Bu filtreleme işlemi mesajın içeriğine doğrudan bakarak çalışır. `event.type` ve `event.source` CloudEvent zarfındaki alanlardır, gönderdiğiniz verinin kendi alanlarına ise `event.data` üzerinden ulaşılır.
 
-### Örnek Kullanım (Component içinde):
+### Örnek Kullanım (Subscription tanımı):
 
-```css
-- name: routing
-  value: |
-    {
-      "rules": [
-        {
-          "match": "event.type == 'vip'",
-          "path": "/orders/vip"
-        },
-        {
-          "match": "event.country == 'TR'",
-          "path": "/orders/tr"
-        }
-      ],
-      "default": "/orders"
-    }
+```yaml
+apiVersion: dapr.io/v2alpha1
+kind: Subscription
+metadata:
+  name: orders-subscription
+spec:
+  pubsubname: pubsub
+  topic: orders
+  routes:
+    rules:
+      - match: event.type == "vip"
+        path: /orders/vip
+      - match: event.data.country == "TR"
+        path: /orders/tr
+    default: /orders
+scopes:
+  - myapp
 ```
 
-Bu yapı sayesinde tek bir topic’e gelen farklı tipteki mesajlar farklı HTTP endpoint’lerine yönlendirilir.
+Bu yapı sayesinde tek bir topic’e gelen farklı tipteki mesajlar farklı HTTP endpoint’lerine yönlendirilir. .NET tarafında `[Topic]` attribute'u kullanıyorsanız ayrı bir dosyaya gerek kalmaz, kuralı doğrudan attribute'a yazabilirsiniz: `[Topic("pubsub", "orders", "event.type == \"vip\"", 1)]`
 
-> *🧠 İpucu: Bu filtreleme* `*CloudEvent*` *mesaj formatı kullanıldığında geçerlidir. JSON'da* `*event.type*`*,* `*event.source*`*,* `*event.country*` *gibi metadata alanlarına göre kurallar yazabilirsiniz.*
+> *🧠 İpucu: Bu filtreleme* `CloudEvent` *mesaj formatı kullanıldığında geçerlidir. JSON'da* `event.type`*,* `event.source`*,* `event.data.country` *gibi alanlara göre kurallar yazabilirsiniz.*
 
 ## 📈 Telemetry & Monitoring: Mesajlar Nerede Takıldı, Nerede Ulaştı?
 
@@ -443,12 +454,8 @@ Modern mikroservis mimarilerinde en çok ihtiyaç duyulan şeylerden biri sistem
 
 Eğer uygulamanızı Azure üzerinde koşturuyorsanız ya da App Insights kullanıyorsanız, Dapr ile entegre edip önemli telemetry verilerini toplayabilirsiniz.
 
-- `DAPR_HTTP_PIPELINE_LOGGING_ENABLED` çevresel değişkeni aktif edildiğinde Dapr, sidecar üzerinden geçen tüm HTTP çağrılarını loglamaya başlar. Bu loglar arasında:
-- Gelen/giden HTTP istekleri (publish, subscribe, state çağrıları)
-- Mesaj gecikmeleri
-- Hata durumları (örneğin 500 yanıtları)
-- Retry bilgileri
-- Target app ID (hangi servise yönlendirildiği) gibi bilgiler yer alır.
+- Uygulamanızın pod’una `dapr.io/enable-api-logging: "true"` anotasyonunu eklerseniz Dapr, uygulamanızın sidecar’a yaptığı API çağrılarını loglamaya başlar.
+- Dapr’ın topladığı izleme (tracing) verileri App Insights’a OpenTelemetry Collector üzerinden gönderilir.
 - App Insights tarafında bunlar genellikle `requests` ve `dependencies` olarak ayrışır:
 - **requests**: Uygulamanıza gelen istekler (örneğin sidecar’ın mesajı POST etmesi)
 - **dependencies**: Uygulamanızın dış sistemlere yaptığı çağrılar (örneğin Dapr üzerinden bir başka servise ya da veri kaynağına erişim)
@@ -463,17 +470,17 @@ Bu sayede App Insights üzerinden, Dapr’ın hangi mesajı hangi servise ne zam
 ### Prometheus + Grafana
 
 - Eğer self-hosted bir ortamda çalışıyorsanız ya da Prometheus + Grafana ikilisiyle kendi izleme sisteminizi kurduysanız, Dapr yine sizinle.
-- Her Dapr sidecar’ı, `http://localhost:<port>/metrics` endpoint’i üzerinden Prometheus uyumlu metric verisi sunar.
+- Her Dapr sidecar’ı, `http://localhost:<port>/metrics` endpoint’i üzerinden (varsayılan port 9090) Prometheus uyumlu metric verisi sunar.
 - Bu metrikler arasında:
-- `dapr_pubsub_published_total`
-- `dapr_pubsub_event_processing_failures`
+- `dapr_component_pubsub_ingress_count`
+- `dapr_component_pubsub_ingress_latencies`
 - `dapr_http_server_request_count` gibi veriler yer alır.
 - Prometheus bu endpoint’i scrape eder, Grafana ise bu verileri okuyarak dashboard’lara dönüştürür. Böylece:
 - Son 1 saatte kaç mesaj işlendi?
 - En çok hata hangi serviste oldu?
 - Ortalama mesaj işleme süresi nedir? gibi sorulara tek ekranda görsel cevaplar alırsınız.
 
-> *🧱 Not: Helm ile Dapr kurarken* `*global.metrics.enabled=true*` *parametresini mutlaka aktif hale getirmelisiniz. Aksi halde bu endpoint’ler çalışmaz.*
+> *🧱 Not: Sidecar’ların metrics endpoint’i varsayılan olarak açıktır. Bir uygulamada kapatmak isterseniz* `dapr.io/enable-metrics: "false"` *anotasyonunu kullanabilirsiniz.*
 
 ## ⚙️ Advanced Scenarios: QoS, Bulk İşlem ve Daha Fazlası
 
@@ -481,31 +488,36 @@ Bazı senaryolarda mesaj hacmi artar, mesaj başına işlem maliyeti düşsün i
 
 ### Bulk Subscribe
 
-Bazı bileşenlerde (özellikle Kafka) Dapr mesajları tek tek değil toplu halde verebilir. Bu sayede performans artar.
+Dapr, mesajları uygulamanıza tek tek değil toplu halde verebilir. Uygulamanız da her mesajın sonucunu ayrı ayrı döner. Bu sayede performans artar.
 
 ```csharp
-[BulkTopic("messagebus", "orders")]
+[Topic("pubsub", "orders")]
+[BulkSubscribe("orders", 100, 1000)]
 [HttpPost("/bulk-orders")]
-public async Task<IActionResult> BulkProcess([FromBody] List<OrderMessage> orders)
+public ActionResult<BulkSubscribeAppResponse> BulkProcess(
+    [FromBody] BulkSubscribeMessage<BulkMessageModel<OrderMessage>> bulkMessage)
 {
-    foreach (var order in orders)
+    var results = new List<BulkSubscribeAppResponseEntry>();
+    foreach (var entry in bulkMessage.Entries)
     {
-        // toplu işlem
+        var order = entry.Event.Data;
+        // siparişi işle
+        results.Add(new BulkSubscribeAppResponseEntry(entry.EntryId, BulkSubscribeAppResponseStatus.SUCCESS));
     }
-    return Ok();
+    return new BulkSubscribeAppResponse(results);
 }
 ```
 
-> *🔧 Dikkat: Bu özellik bileşen desteğine bağlıdır.* `*pubsub.kafka*` *bileşeninde aktifken RabbitMQ'da varsayılan değildir.*
+> *🔧 Dikkat: Sidecar ile uygulama arasındaki toplu aktarım bütün bileşenlerde çalışır. Mesajların broker’dan da toplu okunması ise Kafka, Azure Service Bus ve Azure Event Hubs bileşenlerinde desteklenir.*
 
-### QoS (Quality of Service) Ayarları
+### QoS (Quality of Service): Teslim Garantisi
 
-Dapr bazı pub/sub bileşenleri için QoS seviyelerini destekler:
+Dapr, bütün pub/sub bileşenlerinde at-least-once garantisi verir. Bunun iki sonucu vardır:
 
-- `AtLeastOnce` (varsayılan)
-- `ExactlyOnce` (Azure Service Bus gibi gelişmiş sistemlerde)
+- Mesaj en az bir kez ulaşır, ama aynı mesaj birden fazla kez de gelebilir.
+- Consumer servisiniz aynı mesajı ikinci kez aldığında sorun çıkarmamalıdır (idempotent olmalıdır).
 
-> *QoS seçimi, performans ve tutarlılık dengesine göre yapılmalıdır.* `*AtLeastOnce*` *her zaman mesajın ulaşmasını sağlarken,* `*ExactlyOnce*` *daha pahalı ama daha güvenlidir.*
+> *Örneğin gelen* `OrderId` *daha önce işlendiyse mesajı atlayıp 200 dönmek çoğu senaryoda yeterlidir.*
 
 ## 🎬 Sonuç: Karmaşıklığın Yerine Sadelik
 

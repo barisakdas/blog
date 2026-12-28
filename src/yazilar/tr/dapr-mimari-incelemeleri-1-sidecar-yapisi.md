@@ -47,7 +47,7 @@ DAPR, Kubernetes ortamına Helm chart veya YAML manifest’leriyle kurulduğunda
 
 ![](../gorsel/dapr-mimari-incelemeleri-1-sidecar-yapisi/2.webp)
 
-Eğer bir pod tanımı içinde `dapr.io/enabled: "true"` etiketi varsa, bu webhook otomatik olarak devreye girer. Pod planlanmadan hemen önce, manifest’in içine bir adet DAPR sidecar konteyner tanımı enjekte edilir. Bu işlem tamamen otomatik gerçekleşir; ne uygulama geliştiricisinin ne de DevOps mühendisinin ekstra bir YAML düzenlemesi yapmasına gerek kalmaz. Sonuç olarak, her pod kendi uygulama konteyneri ile birlikte, ona hizmet edecek bir DAPR konteyneriyle beraber ayağa kalkar.
+Eğer bir pod tanımı içinde `dapr.io/enabled: "true"` anotasyonu varsa, bu webhook otomatik olarak devreye girer. Pod planlanmadan hemen önce, manifest’in içine bir adet DAPR sidecar konteyner tanımı enjekte edilir. Bu işlem tamamen otomatik gerçekleşir; ne uygulama geliştiricisinin ne de DevOps mühendisinin bu anotasyon dışında bir YAML düzenlemesi yapmasına gerek kalmaz. Sonuç olarak, anotasyonu taşıyan her pod kendi uygulama konteyneri ile birlikte, ona hizmet edecek bir DAPR konteyneriyle beraber ayağa kalkar.
 
 Bu DAPR sidecar konteyneri, belirli portları dinler (örneğin 3500 HTTP, 50001 gRPC) ve uygulamanın yanında sürekli çalışır. Aynı pod içinde yer aldıkları için uygulama ve sidecar konteyneri `localhost` üzerinden birbirleriyle haberleşebilir. Yani dış dünyaya çıkmadan, düşük gecikmeli ve güvenli bir etkileşim gerçekleşir.
 
@@ -65,15 +65,15 @@ Uygulama, kendi sidecar’ına `localhost` üzerinden istek gönderir. Bu istek 
 POST http://localhost:3500/v1.0/invoke/serviceb/method/api/data
 ```
 
-Bu istek, ServiceA’nın yanındaki DAPR sidecar tarafından karşılanır. Sidecar, `serviceb` adındaki hedef servisin nerede olduğunu, hangi IP ve port üzerinden erişilebileceğini öğrenmek için DAPR'ın merkezi kontrol düzlemiyle haberleşir. Burada Kubernetes DNS sistemi devre dışı kalır çünkü DAPR, kendi servis keşif altyapısını kullanır. Bu keşif işlemi, sistemdeki her sidecar'ın kendini kayıt ettiği **placement service** (DAPR scheduler) aracılığıyla yapılır.
+Bu istek, ServiceA’nın yanındaki DAPR sidecar tarafından karşılanır. Sidecar, `serviceb` adındaki hedef servisin nerede olduğunu öğrenmek için DAPR’ın **name resolution** (isim çözümleme) bileşenini kullanır. Bu bileşen, uygulamanın çalıştığı ortama göre değişir: Kubernetes üzerinde cluster’ın DNS servisine başvurur, kendi makinenizde ise mDNS kullanır. Kubernetes’te bunun için ayrıca bir ayar yapmanız gerekmez.
 
-Placement service, tüm cluster boyunca hangi uygulamanın hangi node’da hangi portta çalıştığını bilir ve bu bilgiyi tüm sidecar’lara anlık olarak iletir. Böylece ServiceA’nın sidecar’ı, ServiceB’nin sidecar’ına gRPC üzerinden güvenli bir çağrı yapar. Bu çağrı, doğrudan ServiceB’nin sidecar’ına yönlendirilir. Hedefteki sidecar, bu isteği alır ve ServiceB uygulamasına yönlendirir. Yanıt aynı yolu tersten takip ederek ServiceA uygulamasına ulaşır.
+Adres çözüldükten sonra ServiceA’nın sidecar’ı, ServiceB’nin sidecar’ına gRPC üzerinden güvenli bir çağrı yapar. Hedefteki sidecar, bu isteği alır ve ServiceB uygulamasına yönlendirir. Yanıt aynı yolu tersten takip ederek ServiceA uygulamasına ulaşır.
 
-Bu yapı sayesinde servisler DNS’e veya IP’ye bağımlı olmadan sadece uygulama adı ile ulaşılabilir hale gelir. Ayrıca pod’lar yeniden başlatıldığında veya autoscaling ile yeni kopyalar geldiğinde, DAPR’ın control plane’i bu güncellemeleri dinamik olarak yönetir ve diğer sidecar’ları anında bilgilendirir.
+Bu yapı sayesinde uygulama kodunuz, DNS adresi veya IP bilmeden karşı servise sadece uygulama adıyla ulaşır. Pod’lar yeniden başlatıldığında veya autoscaling ile yeni kopyalar geldiğinde Kubernetes, DNS kayıtlarını günceller ve sidecar’lar güncel adresleri buradan öğrenir.
 
 İletişimin gRPC ile yapılması da bu sürecin verimliliğini artırır. gRPC, hem daha hızlı bağlantı kurar hem de daha az ağ yükü oluşturur. DAPR, bu bağlantıyı kendi içinde TLS ile otomatik olarak şifrelediği için hem güvenlik hem de performans açısından uygulamayı yormadan yüksek kalitede bir iletişim sağlar.
 
-Bu isim çözümleme işlemini, DAPR’ın **placement service** (yerleşim hizmeti) üstlenir. Her DAPR sidecar, başlatıldığında bu servise kaydolur. Placement service ise ağdaki tüm sidecar’lara hangi uygulamanın nerede çalıştığı bilgisini periyodik olarak bildirir. Böylece ServiceA’daki DAPR, ServiceB’nin IP’sini ve portunu bilir, iletişimi doğrudan onun sidecar’ına gRPC ile kurar. Ardından hedef sidecar, bu çağrıyı kendi uygulamasına yönlendirir.
+DAPR’ın kontrol düzleminde bir de **placement service** (yerleşim hizmeti) bulunur. Bu bileşen, ServiceA’dan ServiceB’ye yapılan bir çağrıda görev almaz. DAPR’ın actor modeli için çalışır: hangi actor tipinin hangi pod’larda bulunduğunu gösteren tabloları tutar ve actor çağrılarının doğru pod’a gitmesini sağlar.
 
 ### Güvenlik ve Performans Avantajı Nereden Geliyor?
 
@@ -85,7 +85,7 @@ DAPR sidecar mimarisi, yalnızca işlevsellik kazandırmakla kalmaz; aynı zaman
 
 Güvenlik tarafında ise DAPR, sidecar’lar arasında gerçekleşen her çağrıyı TLS ile şifreler. Bu şifreleme işlemi için geliştiricinin manuel olarak sertifika üretmesi, süresiyle ilgilenmesi ya da yenilemesi gerekmez. DAPR, kendi içerisinde çalışan bir **Certificate Authority (CA)** ve **Sentry** adındaki bileşeni aracılığıyla bu süreci otomatik olarak yürütür. Böylece her sidecar başlatıldığında kendisine geçici bir TLS sertifikası atanır ve iletişim yalnızca bu sertifikalarla doğrulanmış taraflar arasında gerçekleşir.
 
-Bu yapı, zero-trust prensibine birebir uygundur. Aynı cluster içerisinde çalışan servisler bile, eğer DAPR üzerinden konuşmuyorlarsa, güvenli olarak kabul edilmezler. Her bağlantı, TLS handshake üzerinden doğrulanır ve sadece yetkili servislere çağrı yapılmasına izin verilir.
+Bu yapı, zero-trust prensibine birebir uygundur. Aynı cluster içerisinde çalışan servisler bile, eğer DAPR üzerinden konuşmuyorlarsa, güvenli olarak kabul edilmezler. Her bağlantı, TLS handshake üzerinden doğrulanır. Hangi servisin hangisini çağırabileceğini de access control kurallarıyla sınırlayabilirsiniz; kural tanımlamazsanız bütün çağrılara izin verilir.
 
 Bunun yanında, sidecar mimarisinin getirdiği soyutlama sayesinde uygulama kodu bu güvenlik katmanlarından tamamen izole kalır. Geliştirici, TLS, sertifika yönetimi, CA zincirleri gibi karmaşık detaylarla uğraşmak yerine sadece iş mantığına odaklanır.
 
@@ -97,11 +97,11 @@ Sonuç olarak, DAPR ile hem performans hem güvenlik kazanılır. gRPC ile daha 
 
 Kubernetes’in doğası gereği pod’lar sabit varlıklar değildir; bir node üzerindeki yoğunluk, güncelleme, hata veya yeniden başlatma işlemleri nedeniyle sıkça yeniden yaratılırlar. Bu durum, klasik mimarilerde servis keşfi ve bağlantı yönetimi açısından büyük sorunlara yol açabilirken, DAPR mimarisi bu süreci sorunsuz şekilde yönetir.
 
-DAPR’da her sidecar, başlatıldığı anda kendi uygulama bilgilerini ve bağlantı detaylarını **placement service** adlı merkezi bir bileşene kaydeder. Bu yapı, DAPR control plane’in bir parçasıdır ve cluster içindeki tüm sidecar’ların dağılımını sürekli takip eder. Eğer bir pod ölürse, onun sidecar’ı da birlikte yok olur. Placement service bu durumu hemen fark eder ve diğer sidecar’lara bu uygulamanın artık erişilemez olduğunu bildirir.
+DAPR’da hedef servisin güncel adresini bulmak, **name resolution** bileşeninin işidir ve bu bileşen Kubernetes üzerinde cluster’ın DNS servisini kullanır. Eğer bir pod ölürse, onun sidecar’ı da birlikte yok olur. Kubernetes bu pod’un adresini kayıtlardan çıkarır, böylece yeni çağrılar ona yönlendirilmez.
 
-Yeni bir pod başlatıldığında, DAPR sidecar otomatik olarak enjekte edilir ve yeniden placement service’e kaydolur. IP adresi, port bilgisi, uygulama adı gibi meta veriler güncellenir. Bu sayede sistemdeki diğer sidecar’lar, hedef servisin yeni konumunu öğrenir ve bir sonraki çağrıyı doğrudan doğruya yeni pod’a yönlendirir.
+Yeni bir pod başlatıldığında, DAPR sidecar otomatik olarak enjekte edilir. Pod hazır olduğunda adresi DNS kayıtlarına eklenir. Bu sayede sistemdeki diğer sidecar’lar, hedef servisin yeni konumunu öğrenir ve sonraki çağrıları yeni pod’a yönlendirir.
 
-Bu yapı, statik IP ya da DNS adreslerine olan bağımlılığı ortadan kaldırır. Ayrıca DAPR’ın bu mimari sayesinde autoscaling gibi dinamik Kubernetes özellikleriyle de kusursuz bir uyumu sağlanmış olur. Bir servisin ölmesi, yeni kopyalarının başlatılması, sistemin diğer parçaları için kesintisiz şekilde yönetilir.
+Bu yapı, uygulama kodunun statik IP ya da DNS adreslerine olan bağımlılığını ortadan kaldırır. Ayrıca DAPR’ın bu mimari sayesinde autoscaling gibi dinamik Kubernetes özellikleriyle de kusursuz bir uyumu sağlanmış olur. Bir servisin ölmesi, yeni kopyalarının başlatılması, sistemin diğer parçaları için kesintisiz şekilde yönetilir.
 
 Kısacası, DAPR sidecar yapısı sayesinde sistem adeta kendi kendini tamir eden bir organizma gibi davranır: eski bağlantılar kapanır, yenileri anında kurulur — tümü arka planda, geliştiricinin fark etmesine bile gerek kalmadan.
 
