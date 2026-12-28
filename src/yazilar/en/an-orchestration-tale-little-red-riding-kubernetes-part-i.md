@@ -148,4 +148,4 @@ For the rest of the story, please continue with the second article.
 
 ## Other posts in the series
 
-- [An Orchestration Tale: Little Red Riding Kubernetes (Part II, in Turkish)](../../../yazi/bir-orkestrasyon-masali-kirmizi-baslikli-kubernetes-part-ii/)
+- [An Orchestration Tale: Little Red Riding Kubernetes (Part II)](../an-orchestration-tale-little-red-riding-kubernetes-part-ii/)

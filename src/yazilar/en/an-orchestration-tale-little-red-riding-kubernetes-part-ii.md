@@ -4,7 +4,6 @@ tarih: 2024-07-16
 ozet: "The tale continues: the habits that changed with Kubernetes, the hardships of the migration, and the choice between cloud and on-premise."
 konu: bulut
 ceviri: bir-orkestrasyon-masali-kirmizi-baslikli-kubernetes-part-ii
-taslak: true
 ---
 
 Once upon a time, in the world of software development, there was a land where giant applications ran and servers managed independently of each other reigned. This land was full of developers' nightmares and system administrators' never-ending shifts. But in the middle of all this hardship, a hero named Kubernetes was born. Here is a tale of the epic origins of Kubernetes and how it changed the modern software world… (Continued from Part I.)
