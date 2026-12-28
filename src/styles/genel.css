@@ -53,10 +53,8 @@ a { color: inherit; text-underline-offset: 0.2em; }
 .dar { display: none; }
 #menu { position: fixed; inset: 5.9rem var(--cubuk) auto; width: auto; margin: 0; padding: 0.6rem; border: 0; border-radius: 16px; background: #fdf5e6; color: var(--koyu); box-shadow: 0 5px 0 #c9a878, 0 20px 40px -10px rgb(4 22 28 / 0.6); }
 #menu:popover-open { display: grid; }
-#menu a { padding: 0.85rem 1rem; border-radius: 10px; font: 800 2rem/1.1 var(--serif); font-stretch: 58%; text-transform: uppercase; text-decoration: none; }
+#menu a { display: flex; align-items: center; min-height: 2.75rem; padding: 0 0.9rem; border-radius: 10px; font-weight: 600; font-size: 1.05rem; line-height: 1.2; text-decoration: none; }
 #menu a:active, #menu a[aria-current] { background: #f1dfc2; }
-#menu .son-yazi { margin-top: 0.5rem; background: var(--koyu); color: var(--krem); font: 650 1.1rem/1.35 var(--sans); text-transform: none; }
-#menu .son-yazi span { display: block; font-weight: 400; font-size: 0.95rem; opacity: 0.8; }
 
 /* --- paneller --- */
 .gosteri { position: relative; color: var(--krem); background: linear-gradient(var(--deniz), var(--dip)); }

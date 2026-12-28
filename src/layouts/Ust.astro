@@ -1,14 +1,12 @@
 ---
 import { METIN, adres, type Dil } from '../diller';
 import { SITE } from '../site';
-import { yazilariGetir } from '../yazilar';
 import DilSecimi from './Dil.astro';
 import Logo from './Logo.astro';
 
 interface Props { dil: Dil; karsilik: Record<Dil, string>; bolum?: 'hakkimda' | 'hizmetler' | 'cozumler' | 'yazilar' | 'iletisim' }
 const { dil, karsilik, bolum } = Astro.props;
 const m = METIN[dil];
-const [sonYazi] = await yazilariGetir(dil);
 const baglar = [
   { ad: m.hakkimda, adres: adres(dil, 'hakkimda'), burada: bolum === 'hakkimda' },
   { ad: m.hizmetler, adres: adres(dil, 'hizmetler'), burada: bolum === 'hizmetler' },
@@ -37,7 +35,6 @@ const baglar = [
 <nav id="menu" popover aria-label={m.menu}>
   {baglar.map((b) => <a href={b.adres} aria-current={b.burada ? 'true' : undefined}>{b.ad}</a>)}
   <a href={adres(dil, 'iletisim')} aria-current={bolum === 'iletisim' ? 'true' : undefined}>{m.iletisim}</a>
-  {sonYazi && <a class="son-yazi" href={sonYazi.adres}><span>{m.sonYazi}</span>{sonYazi.baslik}</a>}
 </nav>
 
 <script>
