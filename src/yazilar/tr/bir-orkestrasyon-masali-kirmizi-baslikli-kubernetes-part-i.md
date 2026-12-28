@@ -49,11 +49,11 @@ Google, Borg’u kullanarak büyük bir başarı elde etti. Borg, Google’ın d
 
 Borg’un gücü, Google’ın uygulamalarını dünya çapında hızlı ve güvenilir bir şekilde sunmasını sağlıyordu. Örneğin, YouTube’un bir videosunu izlediğinizde, Borg arka planda bu videoyu en hızlı şekilde size ulaştırmak için çalışıyordu. Ancak, bu gücün dış dünyaya açılması gerekiyordu.
 
-### 2.2 Twitter’ın Cevabı: Mesos
+### 2.2 Twitter’ın Tercihi: Mesos
 
-Bu sırada, başka bir büyük teknoloji krallığı olan Twitter da kendi zorluklarıyla mücadele ediyordu. Twitter, dünya çapında milyonlarca kullanıcıya anlık mesajlar sunmak zorundaydı. Bunun için, Apache Mesos adında başka bir orkestrasyon sistemi geliştirdiler. Mesos, büyük ölçekli uygulamaların yönetimini kolaylaştıran esnek ve güçlü bir araçtı. Twitter, Mesos’u kullanarak altyapısını daha verimli hale getirdi ve büyük yük altındaki sistemlerini daha kolay yönetebilir hale geldi.
+Bu sırada, başka bir büyük teknoloji krallığı olan Twitter da kendi zorluklarıyla mücadele ediyordu. Twitter, dünya çapında milyonlarca kullanıcıya anlık mesajlar sunmak zorundaydı. Aradığı aracı, Kaliforniya Üniversitesi’nin Berkeley’deki bilgelerinin bir araştırma projesi olarak başlattığı Mesos’ta buldu. Mesos, büyük ölçekli uygulamaların yönetimini kolaylaştıran esnek ve güçlü bir araçtı. Twitter, 2010’da Mesos’u kullanmaya başladı ve servislerini onun üzerinde çalıştırmak için Aurora adında kendi aracını geliştirdi.
 
-Mesos, Twitter’ın altyapısını yönetirken aynı zamanda büyük ölçekli veri işleme işleri için de kullanıldı. Örneğin, Twitter’daki anlık trendlerin belirlenmesi ve kullanıcılara sunulması, Mesos sayesinde hızla gerçekleşiyordu. Ancak, Mesos da tıpkı Borg gibi, sadece kendi ihtiyaçlarına yönelik olarak optimize edilmişti ve dış dünyaya kapalıydı.
+Mesos, Borg’un aksine dış dünyaya açıktı. Açık kaynaklı bir Apache projesiydi ve başka krallıklar da ondan yararlanıyordu. Örneğin, Airbnb büyük ölçekli veri işleme işlerini yürüten Hadoop ve Spark’ı Mesos üzerinde çalıştırıyordu. Google’ın bilgelerinin elinde ise yılların Borg tecrübesi vardı ve bu tecrübe hâlâ krallığın duvarları arkasındaydı.
 
 ### 2.3 Google’ın Yeni Vizyonu: Kubernetes
 
@@ -103,7 +103,7 @@ Böylece Kubernetes, yazılım dünyasında bir efsane haline geldi. Geliştiric
 
 ### 4.1 Küçük Adımlarla Büyük Başarılar
 
-Kubernetes, küçük adımlarla büyük başarılar elde etmeye başladı. İlk olarak, Google’ın iç bilge mühendislik ekipleri Kubernetes’i kendi projelerinde kullanmaya başladı. Google’ın içindeki başarı hikayeleri, Kubernetes’in gücünü ve esnekliğini kanıtladı. Google, bu başarının ardından Kubernetes’i açık kaynak olarak duyurdu ve dünya çapındaki geliştiricilere açtı. İşte bu noktada, Kubernetes’in büyülü yolculuğu gerçekten başladı.
+Kubernetes, küçük adımlarla büyük başarılar elde etmeye başladı. 2013’ün sonbaharında, Google’ın Borg’u tanıyan küçük bir mühendis ekibi açık kaynaklı bir orkestrasyon sistemi için kolları sıvadı. 6 Haziran 2014’te Kubernetes’in ilk kodu GitHub’a gönderildi ve proje birkaç gün sonra dünyaya duyuruldu. Google kendi işlerini Borg ile yürütmeyi sürdürürken, Kubernetes baştan beri herkesin gözü önünde büyüdü. İlk kararlı sürüm olan 1.0, 21 Temmuz 2015’te yayımlandı. İşte bu adımlarla, Kubernetes’in büyülü yolculuğu gerçekten başladı.
 
 ### 4.2 Topluluk Desteği ve Hızlı Gelişim
 

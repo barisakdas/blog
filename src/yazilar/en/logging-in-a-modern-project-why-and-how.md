@@ -129,7 +129,7 @@ In short, setting a logging strategy and managing the process correctly is indis
 
 ### 2. Collecting logs
 
-Collecting logs is a critical process for monitoring and managing a system in a healthy way. Whether logs are collected in a centralised or a distributed structure can vary with the architecture and the needs of the system. The two methods offer different approaches to bringing logs together and analysing them. Now let's go through both in a friendlier and clearer way.
+Collecting logs is a critical process for monitoring and managing a system in a healthy way. Whether you have a single application or a system made up of dozens of services, collecting the logs in one place makes your work easier. As the system becomes distributed, one more need is added: linking the logs of different services to each other. Now let's go through both topics in a friendlier and clearer way.
 
 **2.1. Centralised logging: Everything in one place**
 
@@ -137,17 +137,17 @@ Centralised logging is a structure in which all logs are collected in one place.
 
 You can think of this as keeping all your household bills in a single folder. You may have bills for different services such as electricity, water, gas and internet. If each is kept somewhere else, it can be hard to keep track of which bill is due when. But if you collect all your bills in a single folder, you can see them together and manage them easily. Centralised logging works exactly like this: by collecting all logs in one place, you get a comprehensive view of the overall state of the system.
 
-**2.2. Distributed logging: Combining data from different places**
+**2.2. Logging in distributed systems: Combining data from different places**
 
-Distributed logging is a method preferred especially in microservice-based architectures. In a microservice architecture, each service runs independently and produces its own logs. Collecting these logs in one place both makes the services easier to monitor and allows possible problems to be detected quickly. Tools such as OpenTelemetry and Jaeger are widely used for distributed logging.
+In a microservice architecture, each service runs independently and produces its own logs. These logs need to be collected in a central place, but that alone is not enough. Because a user's request passes through several services, you also need to know which log lines belong to the same request. The way to do this is to give each request an identifier (a trace ID) and write it to the logs of every service. OpenTelemetry lets you collect trace, metric and log data from the services with a common standard. Jaeger is not a logging tool but a distributed tracing tool: it shows which services a request passed through and how much time it spent in each.
 
-You can picture this as combining the daily takings of different shops in a single accounting file. Imagine you own a chain of shops; each shop tracks its own takings separately, but at the end of the day you combine the takings of all the shops in one accounting file. This way you can see how business is going overall and tell which shop earns more and which earns less. Distributed logging works on the same logic: the logs produced by different microservices are collected in a central place and give a holistic view of the system's overall performance and state.
+You can compare this to the records of a chain of shops. Each shop records its own sales separately, and at the end of the day all the records are combined in a single accounting file. But if a customer's order was taken in one shop and delivered from another, you need a common order number to match the two records. In distributed systems, the trace ID is that order number: the logs produced by different services are collected in a central place, and the ones that belong to the same request are brought together by this number.
 
-**2.3 Which method is used when?**
+**2.3 What do you need, and when?**
 
-Centralised logging is generally preferred in simpler systems, or where it is more practical to manage the logs from one central place. For example, if you want to manage the logs of a single application, centralised logging may suit you better.
+If you have a single application, centralised logging is usually enough. Even if the application runs on more than one server, you can search all the logs on a single screen.
 
-Distributed logging is preferred especially in large, complex, microservice-based systems. Where more than one service runs independently and these services need to be monitored in coordination with each other, distributed logging is the more efficient method.
+In microservice-based systems, where several services call each other, you need to add trace IDs and distributed tracing on top of centralised logging. Centralised logging shows you what happened in a service, while distributed tracing shows you where along the way the request slowed down or failed.
 
 ![](../gorsel/modern-projede-loglama-neden-ve-nasil-yapilir/7.webp)
 

@@ -51,11 +51,11 @@ Google achieved great success with Borg. Borg was a special orchestration system
 
 Borg's power let Google serve its applications quickly and reliably all over the world. For example, when you watched a video on YouTube, Borg was working in the background to get that video to you as fast as possible. But this power needed to be opened up to the outside world.
 
-### 2.2 Twitter's answer: Mesos
+### 2.2 Twitter's choice: Mesos
 
-Meanwhile Twitter, another great technology kingdom, was struggling with hardships of its own. Twitter had to deliver instant messages to millions of users around the world. For this, they developed another orchestration system named Apache Mesos. Mesos was a flexible and powerful tool that made large-scale applications easier to manage. By using Mesos, Twitter made its infrastructure more efficient and could manage its heavily loaded systems more easily.
+Meanwhile Twitter, another great technology kingdom, was struggling with hardships of its own. Twitter had to deliver instant messages to millions of users around the world. It found the tool it was looking for in Mesos, which the sages of the University of California, Berkeley had started as a research project. Mesos was a flexible and powerful tool that made large-scale applications easier to manage. Twitter began using Mesos in 2010 and developed a tool of its own, named Aurora, to run its services on top of it.
 
-While it managed Twitter's infrastructure, Mesos was also used for large-scale data processing. For example, working out the current trends on Twitter and showing them to users happened quickly thanks to Mesos. But Mesos, just like Borg, was optimised only for its own needs and was closed to the outside world.
+Unlike Borg, Mesos was open to the outside world. It was an open source Apache project, and other kingdoms made use of it too. Airbnb, for example, ran Hadoop and Spark on Mesos for its large-scale data processing. Google's sages, for their part, had years of experience with Borg, and that experience was still behind the walls of the kingdom.
 
 ### 2.3 Google's new vision: Kubernetes
 
@@ -105,7 +105,7 @@ And so Kubernetes became a legend in the software world. With the magical featur
 
 ### 4.1 Great success in small steps
 
-Kubernetes began to achieve great success in small steps. First, Google's own teams of sage engineers started using Kubernetes in their projects. The success stories inside Google proved its power and flexibility. After this success, Google announced Kubernetes as open source and opened it to developers around the world. It was at this point that the magical journey of Kubernetes really began.
+Kubernetes began to achieve great success in small steps. In the autumn of 2013, a small team of Google engineers who knew Borg set to work on an open source orchestration system. On 6 June 2014 the first code of Kubernetes was pushed to GitHub, and a few days later the project was announced to the world. While Google went on running its own work on Borg, Kubernetes grew up in full view of everyone from the start. Version 1.0, the first stable release, came out on 21 July 2015. With these steps, the magical journey of Kubernetes really began.
 
 ### 4.2 Community support and rapid development
 

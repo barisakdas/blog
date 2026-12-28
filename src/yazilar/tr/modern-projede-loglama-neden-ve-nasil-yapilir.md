@@ -127,7 +127,7 @@ Log formatı, logların nasıl yapılandırılacağını belirler. Tutarlı ve a
 
 ### 2. Logların Toplanması
 
-Logların toplanması, bir sistemin sağlıklı bir şekilde izlenmesi ve yönetilmesi için kritik bir süreçtir. Bu süreçte, logların merkezi veya dağıtık bir yapıda toplanması, sistemin mimarisine ve ihtiyaçlarına bağlı olarak farklılık gösterebilir. Her iki yöntem de logların bir araya getirilmesi ve analiz edilmesi için farklı yaklaşımlar sunar. Şimdi, bu iki yöntemi daha samimi ve anlaşılır bir dille ele alalım.
+Logların toplanması, bir sistemin sağlıklı bir şekilde izlenmesi ve yönetilmesi için kritik bir süreçtir. Tek bir uygulamada da, onlarca servisten oluşan bir sistemde de logları tek bir yerde toplamak işinizi kolaylaştırır. Sistem dağıtık hale geldikçe buna bir ihtiyaç daha eklenir: farklı servislerin loglarını birbirine bağlamak. Şimdi, bu iki konuyu daha samimi ve anlaşılır bir dille ele alalım.
 
 **2.1. Merkezi Loglama: Her Şey Tek Bir Yerde**
 
@@ -135,17 +135,17 @@ Merkezi loglama, tüm logların tek bir yerde toplandığı bir yapıdır. Bu y�
 
 Bu durumu, evdeki tüm faturaları tek bir dosyada saklamak gibi düşünebilirsiniz. Elektrik, su, doğalgaz, internet gibi farklı hizmetlere ait faturalarınız olabilir. Eğer her biri farklı yerlerde saklanırsa, hangi faturanın ne zaman ödeneceğini takip etmek zorlaşabilir. Ancak, tüm faturalarınızı tek bir dosyada toplarsanız, hepsini bir arada görüp kolayca yönetebilirsiniz. Merkezi loglama da tam olarak böyle çalışır: Tüm logları tek bir yerde toplayarak, sistemin genel durumu hakkında kapsamlı bir görüş elde edersiniz.
 
-**2.2. Dağıtık Loglama: Farklı Yerlerden Gelen Verileri Birleştirmek**
+**2.2. Dağıtık Sistemlerde Loglama: Farklı Yerlerden Gelen Verileri Birleştirmek**
 
-Dağıtık loglama, özellikle mikro hizmet tabanlı mimarilerde tercih edilen bir yöntemdir. Mikro hizmet mimarisinde, her hizmet bağımsız olarak çalışır ve kendi loglarını üretir. Bu logları tek bir yerde toplamak, hem hizmetlerin izlenmesini kolaylaştırır hem de olası sorunları hızlıca tespit etmeyi sağlar. Dağıtık loglama için OpenTelemetry ve Jaeger gibi araçlar yaygın olarak kullanılır.
+Mikro hizmet mimarisinde, her hizmet bağımsız olarak çalışır ve kendi loglarını üretir. Bu logları merkezi bir yerde toplamak gerekir ama tek başına yetmez. Bir kullanıcının isteği birkaç hizmetten geçtiği için, hangi log satırlarının aynı isteğe ait olduğunu da bilmeniz gerekir. Bunun yolu, her isteğe bir kimlik (trace ID) verip bu kimliği bütün hizmetlerin loglarına yazmaktır. OpenTelemetry, hizmetlerden iz (trace), metrik ve log verisini ortak bir standartla toplamanızı sağlar. Jaeger ise log değil, dağıtık izleme (distributed tracing) aracıdır: bir isteğin hangi hizmetlerden geçtiğini ve her birinde ne kadar zaman harcadığını gösterir.
 
-Bu durumu, farklı dükkanların günlük kazançlarını tek bir muhasebe dosyasında birleştirmek gibi hayal edebilirsiniz. Bir zincir mağazanız olduğunu düşünün; her mağaza kendi kazancını ayrı ayrı takip eder, ancak günün sonunda tüm mağazaların kazançlarını tek bir muhasebe dosyasında birleştirirsiniz. Bu sayede, genel olarak işlerin nasıl gittiğini görebilir ve hangi mağazanın daha fazla kazandığını ya da hangi mağazanın daha az kazandığını anlayabilirsiniz. Dağıtık loglama da bu mantıkla çalışır: Farklı mikro hizmetlerin ürettiği loglar, merkezi bir yerde toplanarak, sistemin genel performansı ve durumu hakkında bir bütünsel bakış sağlar.
+Bu durumu, zincir bir mağazanın kayıtlarına benzetebilirsiniz. Her mağaza kendi satışlarını ayrı ayrı kaydeder, günün sonunda bütün kayıtlar tek bir muhasebe dosyasında birleştirilir. Ancak bir müşterinin siparişi bir mağazada alınıp başka bir mağazadan teslim edildiyse, bu iki kaydı eşleştirmek için ortak bir sipariş numarasına ihtiyacınız olur. Dağıtık sistemlerde trace ID bu sipariş numarasıdır: farklı hizmetlerin ürettiği loglar merkezi bir yerde toplanır, aynı isteğe ait olanlar da bu numarayla bir araya getirilir.
 
-**2.3 Hangi Yöntem Ne Zaman Kullanılır?**
+**2.3 Neye Ne Zaman İhtiyaç Duyarsınız?**
 
-Merkezi loglama, genellikle daha basit sistemlerde veya logların merkezi bir yerden yönetilmesinin daha pratik olduğu durumlarda tercih edilir. Örneğin, tek bir uygulamanın loglarını yönetmek istiyorsanız, merkezi loglama sizin için daha uygun olabilir.
+Tek bir uygulamanız varsa merkezi loglama çoğu zaman yeterlidir. Uygulama birden fazla sunucuda çalışsa bile bütün logları tek bir ekranda arayabilirsiniz.
 
-Dağıtık loglama ise, özellikle mikro hizmet tabanlı, karmaşık ve büyük sistemlerde tercih edilir. Birden fazla hizmetin bağımsız çalıştığı ve bu hizmetlerin birbirleriyle koordineli bir şekilde izlenmesi gerektiği durumlarda, dağıtık loglama daha verimli bir yöntemdir.
+Birden fazla hizmetin birbirini çağırdığı mikro hizmet tabanlı sistemlerde ise merkezi loglamanın üzerine trace ID ve dağıtık izleme eklemek gerekir. Merkezi loglama size bir hizmette ne olduğunu, dağıtık izleme ise isteğin yolun neresinde yavaşladığını ya da hata aldığını gösterir.
 
 ![](../gorsel/modern-projede-loglama-neden-ve-nasil-yapilir/7.webp)
 
