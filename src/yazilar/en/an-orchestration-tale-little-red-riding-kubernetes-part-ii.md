@@ -84,15 +84,11 @@ While the new DevOps and cloud teams were being formed, their members had to be 
 
 **First steps: The pilot project**
 
-As the pilot project moved forward, the engineers began to understand the complexities of Kubernetes better. They ran into many errors along the way. Misconfigurations, crashing pods and network problems were issues the engineers met often. Every error was a new opportunity to learn. With the help of community forums and documentation, the engineers managed to solve these problems. In time they realised that the flexibility and scalability of Kubernetes would play a big part in reaching Teknolandia's goals.
+To try out what they had learned, the teams chose a small pilot project. Instead of moving all of the kingdom's applications at once, they decided to run a few web applications on Kubernetes first. That way, if something went wrong, only these applications would be affected and not the whole kingdom. As the pilot project moved forward, the engineers began to understand the complexities of Kubernetes better and tested what they had learned in training on real applications.
 
 **The end of the road: Success**
 
 After months of effort and learning, Teknolandia's engineers completed the pilot project successfully. The web applications running on Kubernetes performed better than expected, and this caused great joy in the kingdom. The automatic scaling and self-healing features of Kubernetes kept the application available at all times. With this success, Teknolandia decided to apply Kubernetes to the kingdom's other projects as well.
-
-In another land there was a medium-sized media kingdom named Mediasphere. Mediasphere was a growing media kingdom and wanted to modernise its infrastructure to reach more users. The dynamic scaling and automation features of Kubernetes could help Mediasphere reach its growth goals.
-
-But the difficulties Mediasphere faced were great too. Its existing infrastructure was based on monolithic applications, and turning these into a microservice architecture required a large engineering effort. Coordination and cooperation between teams was another important difficulty. During the migration to Kubernetes, Mediasphere split its old applications into parts and turned them into microservices. This transformation took time and great effort, but in the end, thanks to the magical power of Kubernetes, Mediasphere had a more flexible and scalable infrastructure.
 
 ### Medium-sized kingdoms: Growth and transformation
 
@@ -168,7 +164,7 @@ After months of effort and learning, Technoville's engineers successfully brough
 
 ### How could the kingdoms move to Kubernetes?
 
-Before starting the migration, it was vital for every kingdom to assess whether its existing infrastructure and applications were suitable for Kubernetes. Each kingdom had to draw up a migration plan according to its own needs. To overcome the complexity of Kubernetes, the teams needed training and, where necessary, the help of consultant kingdoms and their services. This made the migration smoother and more efficient. It was important to discover and learn the power of Kubernetes by starting with small-scale pilot projects. Pilot projects let the teams gain experience and detect possible problems in advance. Instead of moving all applications at once, a gradual migration had to be adopted. This would reduce the risks and make the migration more manageable. After the migration was complete, continuous monitoring and optimisation had to be put in place. This improved the performance and reliability of the system.
+What Teknolandia, Mediasphere and Technoville went through also showed the way to other kingdoms preparing for the migration. Five steps made the migration easier:
 
 1. **Needs analysis**: Before starting the migration, it was vital to assess whether the existing infrastructure and applications were suitable for Kubernetes. Each kingdom had to draw up a migration plan according to its own needs.
 2. **Training and consulting**: To overcome the complexity of Kubernetes, the teams needed training and, where necessary, the help of consultant kingdoms and their services. This made the migration smoother and more efficient.

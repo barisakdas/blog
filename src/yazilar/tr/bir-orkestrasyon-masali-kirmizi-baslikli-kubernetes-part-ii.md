@@ -61,7 +61,7 @@ Bir sağlık teknolojisi krallığı, Kubernetes’in gücünü kullanarak hasta
 
 ![](../gorsel/bir-orkestrasyon-masali-kirmizi-baslikli-kubernetes-part-ii/2.webp)
 
-### Farklı Boyutlarda Krallıklar: Küçük ve Büyük Krallıların Farklı Dünyaları
+### Farklı Boyutlarda Krallıklar: Küçük ve Büyük Krallıkların Farklı Dünyaları
 
 Kubernetes’in büyüsü, tüm krallıkların ilgisini çekti. Ancak, her krallığın büyüklüğü ve ihtiyaçları farklıydı. Bu yüzden, Kubernetes’e geçiş süreci her krallık için farklı zorluklar ve fırsatlar barındırıyordu.
 
@@ -83,15 +83,11 @@ Yeni DevOps ve Cloud ekipleri oluşturulurken, ekip üyeleri Kubernetes’in yan
 
 **İlk Adımlar: Pilot Proje**
 
-Pilot proje ilerledikçe, mühendisler Kubernetes’in karmaşıklıklarını daha iyi anlamaya başladılar. Bu süreçte birçok hatayla karşılaştılar. Yanlış yapılandırmalar, çöken pod’lar ve ağ sorunları, mühendislerin sıkça karşılaştığı problemlerdi. Her hata, yeni bir öğrenme fırsatıydı. Mühendisler, topluluk forumlarından ve dökümantasyonlardan faydalanarak bu sorunları çözmeyi başardılar. Zamanla, Kubernetes’in sunduğu esneklik ve ölçeklenebilirliğin, Teknolandia’nın hedeflerine ulaşmasında büyük bir rol oynayacağını fark ettiler.
+Ekipler, öğrendiklerini denemek için küçük bir pilot proje seçtiler. Krallığın bütün uygulamalarını birden taşımak yerine, önce birkaç web uygulamasını Kubernetes üzerinde çalıştırmaya karar verdiler. Böylece bir şey ters giderse bütün krallık değil, yalnızca bu uygulamalar etkilenecekti. Pilot proje ilerledikçe, mühendisler Kubernetes’in karmaşıklıklarını daha iyi anlamaya başladılar ve eğitimde öğrendiklerini gerçek uygulamalar üzerinde sınadılar.
 
 **Yolun Sonu: Başarı**
 
 Aylar süren çaba ve öğrenmenin ardından, Teknolandia’nın mühendisleri pilot projeyi başarıyla tamamladılar. Kubernetes üzerinde çalışan web uygulamaları, beklenenden daha iyi performans gösterdi ve bu durum, krallıkta büyük bir sevinç yarattı. Kubernetes’in sunduğu otomatik ölçeklenebilirlik ve kendini iyileştirme özellikleri, uygulamanın her zaman erişilebilir olmasını sağladı. Teknolandia, bu başarıyla birlikte, Kubernetes’i krallığın diğer projelerine de uygulamaya karar verdi.
-
-Bir başka diyarda, Mediasphere adında orta ölçekli bir medya krallığı vardı. Mediasphere, büyümekte olan bir medya krallığıydı ve daha fazla kullanıcıya ulaşmak için altyapısını modernize etmek istiyordu. Kubernetes’in sunduğu dinamik ölçeklenebilirlik ve otomasyon özellikleri, Mediasphere’nin büyüme hedeflerine ulaşmasına yardımcı olabilirdi.
-
-Ancak, Mediasphere’nin karşılaştığı zorluklar da büyüktü. Mevcut altyapıları, monolitik uygulamalara dayanıyordu ve bu uygulamaları mikro hizmet mimarisine dönüştürmek büyük bir mühendislik çalışması gerektiriyordu. Ayrıca, ekipler arasında koordinasyon ve işbirliği sağlamak da önemli bir zorluktu. Mediasphere, Kubernetes’e geçiş sürecinde, eski uygulamalarını parçalara ayırarak mikro hizmetler haline getirdi. Bu dönüşüm süreci, zaman aldı ve büyük bir çaba gerektirdi, ancak sonunda Mediasphere, Kubernetes’in büyülü gücü sayesinde daha esnek ve ölçeklenebilir bir altyapıya sahip oldu.
 
 ### Orta Ölçekli Krallıklar: Büyüme ve Dönüşüm
 
@@ -165,9 +161,9 @@ Büyük bir krallık olan Technoville’de, Kubernetes’e geçiş süreci, sade
 
 Aylar süren çaba ve öğrenmenin ardından, Technoville’nin mühendisleri, mikro hizmetler ve Kubernetes tabanlı altyapıyı başarıyla hayata geçirdiler. Kubernetes üzerinde çalışan mikro hizmetler, beklenenden daha iyi performans gösterdi ve bu durum, krallıkta büyük bir sevinç yarattı. Kubernetes’in sunduğu otomatik ölçeklenebilirlik ve kendini iyileştirme özellikleri, uygulamanın her zaman erişilebilir olmasını sağladı. Technoville, bu başarıyla birlikte, Kubernetes’i krallığın diğer projelerine de uygulamaya karar verdi.
 
-### Krallıklar Nasıl Kubernetese Geçebilirdi?
+### Krallıklar Nasıl Kubernetes’e Geçebilirdi?
 
-Geçiş sürecine başlamadan önce, her krallığın mevcut altyapı ve uygulamalarının Kubernetes’e uygunluğunu değerlendirmesi hayati önem taşıyordu. Her krallık, kendi ihtiyaçlarına göre bir geçiş planı oluşturmalıydı. Kubernetes’in karmaşıklığını aşmak için ekiplerin eğitim alması ve gerekirse danışman krallıklardan ve hizmetlerinden faydalanması gerekliydi. Bu, geçiş sürecinin daha sorunsuz ve verimli olmasını sağladı. Küçük ölçekli pilot projelerle başlayarak, Kubernetes’in gücünü keşfetmek ve öğrenmek önemliydi. Pilot projeler, ekiplerin deneyim kazanmasını ve olası sorunları önceden tespit etmesini sağladı. Tüm uygulamaları aynı anda taşımak yerine, kademeli geçiş yaklaşımı benimsenmeliydi. Bu, riskleri azaltır ve geçiş sürecini daha yönetilebilir hale getirirdi. Geçiş süreci tamamlandıktan sonra ise, sürekli izleme ve optimizasyon süreçleri uygulanmalıydı. Bu, sistemin performansını ve güvenilirliğini artırdı.
+Teknolandia, Mediasphere ve Technoville’nin yaşadıkları, geçişe hazırlanan diğer krallıklara da yol gösteriyordu. Geçişi kolaylaştıran beş adım vardı:
 
 1. **İhtiyaç Analizi**: Geçiş sürecine başlamadan önce, mevcut altyapı ve uygulamaların Kubernetes’e uygunluğunu değerlendirmek hayati önem taşıyordu. Her krallık, kendi ihtiyaçlarına göre bir geçiş planı oluşturmalıydı.
 2. **Eğitim ve Danışmanlık**: Kubernetes’in karmaşıklığını aşmak için ekiplerin eğitim alması ve gerekirse danışman krallıklardan ve hizmetlerinden faydalanması gerekliydi. Bu, geçiş sürecinin daha sorunsuz ve verimli olmasını sağladı.
