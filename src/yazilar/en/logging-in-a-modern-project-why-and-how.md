@@ -4,7 +4,6 @@ tarih: 2024-08-21
 ozet: "In modern software projects, logging plays an important part in many critical processes, such as monitoring systems, debugging and tracking performance."
 konu: bulut
 ceviri: modern-projede-loglama-neden-ve-nasil-yapilir
-taslak: true
 ---
 
 In modern software projects, logging plays an important part in many critical processes, such as monitoring systems, debugging and tracking performance. But logging is not limited to catching errors or watching performance. In this article we will cover why logging matters, how it should be done, and some important points that are not talked about much. We will try to make all this easier to follow with examples from daily life.

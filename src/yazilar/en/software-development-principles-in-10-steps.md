@@ -4,7 +4,6 @@ tarih: 2024-09-28
 ozet: "Coding principles are guiding rules created to overcome the difficulties that can come up while developing software."
 konu: mimari
 ceviri: 10-adimda-yazilim-gelistirme-prensipleri-kaliteyi-arttirin
-taslak: true
 ---
 
 Coding principles are guiding rules created to overcome the difficulties that can come up while developing software. They keep projects sustainable in the long run: the code is easier to read and maintain, new developers settle into the project faster, and the quality of the software goes up. Even a project that looks small at first grows and becomes more complex over time, and that is when these principles matter even more for keeping it manageable.
