@@ -111,11 +111,11 @@ Mikro hizmetlere geçiş sürecinin ardından, bu hizmetlerin yönetimi ve orkes
 
 **Eğitim ve Öğrenme Süreci**
 
-Mediasphere’nin mühendisleri, Kubernetes’in temel bileşenlerini öğrenmek ve uygulamak zorundaydılar. Bu süreçte, Kubernetes’in sunduğu çeşitli araç ve teknolojileri entegre etmek zorundaydılar. Bu entegrasyon sürecinde, uyumsuzluk problemleri ve performans düşüşleri yaşandı. Ayrıca, Kubernetes’in sunduğu yeni güvenlik özellikleri ve politikalarının uygulanması, mühendislerin aşina olmadığı bir alandı ve bu alanda birçok hata yapıldı.
+Mediasphere’nin mühendisleri, Kubernetes’in temel bileşenlerini öğrenmek ve uygulamak zorundaydılar. Mikro hizmetleri artık tanıyorlardı, ama onları Kubernetes’in anlayacağı şekilde tanımlamak yeni bir işti. İlk denemelerde bazı hizmetler ağ üzerinden birbirini bulamadı, bazılarına ayrılan bellek yetmedi. Ekipler bu hataları inceledikçe, her hizmetin ne kadar kaynağa ihtiyaç duyduğunu ve hangi hizmetlerle konuştuğunu açıkça yazmayı öğrendiler.
 
 **DevOps ve Cloud Ekiplerinin Oluşturulması**
 
-Kubernetes’e geçiş sürecinin yanı sıra, Mediasphere’nin liderleri, krallığın teknolojik altyapısını güçlendirmek için yeni DevOps ve Cloud ekipleri kurmaya karar verdiler. Ancak, bu da başlı başına bir zorluktu. Uygun yetenekleri bulmak ve mevcut ekibi bu yeni rollere adapte etmek, zaman ve kaynak gerektiriyordu. DevOps ekibi, sürekli entegrasyon ve sürekli teslimat (CI/CD) süreçlerini oluşturmakla görevlendirildi. Cloud ekibi ise, bulut tabanlı çözümleri yönetmek ve optimize etmekle sorumluydu.
+Mikro hizmetler çoğaldıkça, her birini ayrı ayrı test etmek ve yayına almak gerekiyordu. Mediasphere’nin liderleri bu yüzden yeni DevOps ve Cloud ekipleri kurmaya karar verdiler. Yıllardır monolitik uygulamalar üzerinde çalışan mühendislerin bir kısmı bu ekiplere geçti. DevOps ekibi, bir hizmetin diğerlerini beklemeden yayına çıkabilmesi için her mikro hizmete ayrı bir CI/CD süreci kurdu. Cloud ekibi ise bu hizmetlerin üzerinde çalıştığı bulut altyapısını yönetiyordu.
 
 **Yönetim ve İzleme**
 
@@ -123,7 +123,7 @@ Kubernetes’e geçiş sürecinde, Mediasphere’nin ekipleri, mikro hizmetlerin
 
 **Yolun Sonu: Başarı**
 
-Aylar süren çaba ve öğrenmenin ardından, Mediasphere’nin mühendisleri, mikro hizmetler ve Kubernetes tabanlı altyapıyı başarıyla hayata geçirdiler. Kubernetes üzerinde çalışan mikro hizmetler, beklenenden daha iyi performans gösterdi ve bu durum, krallıkta büyük bir sevinç yarattı. Kubernetes’in sunduğu otomatik ölçeklenebilirlik ve kendini iyileştirme özellikleri, uygulamanın her zaman erişilebilir olmasını sağladı. Mediasphere, bu başarıyla birlikte, Kubernetes’i krallığın diğer projelerine de uygulamaya karar verdi.
+Aylar süren çalışmanın sonunda, Mediasphere’nin eski monolitik uygulamaları yerini Kubernetes üzerinde çalışan mikro hizmetlere bıraktı. Bir hizmette yapılan değişiklik, artık bütün uygulamanın yeniden yayına alınmasını gerektirmiyordu. Kullanıcı sayısı arttığında yalnızca yoğunlaşan hizmetler ölçekleniyor, çöken bir pod’un yerine Kubernetes yenisini başlatıyordu. Mediasphere, daha fazla kullanıcıya ulaşmak için ihtiyaç duyduğu altyapıya kavuşmuştu.
 
 ### Büyük Krallıklar: Karmaşıklığın Yönetimi
 
@@ -159,7 +159,7 @@ Büyük bir krallık olan Technoville’de, Kubernetes’e geçiş süreci, sade
 
 **Yolun Sonu: Başarı**
 
-Aylar süren çaba ve öğrenmenin ardından, Technoville’nin mühendisleri, mikro hizmetler ve Kubernetes tabanlı altyapıyı başarıyla hayata geçirdiler. Kubernetes üzerinde çalışan mikro hizmetler, beklenenden daha iyi performans gösterdi ve bu durum, krallıkta büyük bir sevinç yarattı. Kubernetes’in sunduğu otomatik ölçeklenebilirlik ve kendini iyileştirme özellikleri, uygulamanın her zaman erişilebilir olmasını sağladı. Technoville, bu başarıyla birlikte, Kubernetes’i krallığın diğer projelerine de uygulamaya karar verdi.
+Technoville, sistemlerini tek seferde taşımadı. Düşük riskli uygulamalarla başlayan geçiş, pilot projelerde öğrenilenlerle adım adım diğer sistemlere yayıldı. Dünyanın farklı yerlerindeki veri merkezlerinde çalışan uygulamalar artık aynı yöntemle yayına alınıyor ve yönetiliyordu. Sistemler arasındaki entegrasyonlar geçiş boyunca çalışmayı sürdürdü, milyonlarca kullanıcı da hizmet almaya devam etti.
 
 ### Krallıklar Nasıl Kubernetes’e Geçebilirdi?
 

@@ -112,11 +112,11 @@ After the move to microservices, it was time to use Kubernetes to manage and orc
 
 **Training and learning**
 
-Mediasphere's engineers had to learn and apply the basic components of Kubernetes. They also had to integrate the various tools and technologies it offered. During this integration there were incompatibility problems and drops in performance. In addition, applying the new security features and policies of Kubernetes was an area the engineers were not familiar with, and many mistakes were made there.
+Mediasphere's engineers had to learn and apply the basic components of Kubernetes. They knew microservices by now, but describing them in a way Kubernetes would understand was a new job. In the first attempts some services could not find each other over the network, and others were given too little memory. As the teams studied these errors, they learned to write down clearly how many resources each service needed and which services it talked to.
 
 **Building DevOps and cloud teams**
 
-Alongside the migration to Kubernetes, Mediasphere's leaders decided to set up new DevOps and cloud teams to strengthen the kingdom's technological infrastructure. But this was a challenge in itself. Finding the right talent and adapting the existing team to these new roles took time and resources. The DevOps team was given the task of building the continuous integration and continuous delivery (CI/CD) processes. The cloud team was responsible for managing and optimising cloud-based solutions.
+As the number of microservices grew, each one had to be tested and released separately. For this reason Mediasphere's leaders decided to set up new DevOps and cloud teams. Some of the engineers who had worked on monolithic applications for years moved to these teams. The DevOps team built a separate CI/CD process for each microservice, so that a service could be released without waiting for the others. The cloud team managed the cloud infrastructure these services ran on.
 
 **Management and monitoring**
 
@@ -124,7 +124,7 @@ During the migration to Kubernetes, Mediasphere's teams had to develop new tools
 
 **The end of the road: Success**
 
-After months of effort and learning, Mediasphere's engineers successfully brought the microservices and the Kubernetes-based infrastructure to life. The microservices running on Kubernetes performed better than expected, and this caused great joy in the kingdom. The automatic scaling and self-healing features of Kubernetes kept the application available at all times. With this success, Mediasphere decided to apply Kubernetes to the kingdom's other projects as well.
+After months of work, Mediasphere's old monolithic applications gave way to microservices running on Kubernetes. A change in one service no longer meant releasing the whole application again. When the number of users grew, only the busy services were scaled, and when a pod crashed, Kubernetes started a new one in its place. Mediasphere now had the infrastructure it needed to reach more users.
 
 ### Large kingdoms: Managing complexity
 
@@ -160,7 +160,7 @@ In a kingdom as large as Technoville, the migration to Kubernetes required not o
 
 **The end of the road: Success**
 
-After months of effort and learning, Technoville's engineers successfully brought the microservices and the Kubernetes-based infrastructure to life. The microservices running on Kubernetes performed better than expected, and this caused great joy in the kingdom. The automatic scaling and self-healing features of Kubernetes kept the application available at all times. With this success, Technoville decided to apply Kubernetes to the kingdom's other projects as well.
+Technoville did not move its systems all at once. The migration began with low-risk applications and spread step by step to the other systems, using what had been learned in the pilot projects. Applications running in data centres around the world were now released and managed in the same way. The integrations between systems kept working throughout the migration, and millions of users continued to be served.
 
 ### How could the kingdoms move to Kubernetes?
 
