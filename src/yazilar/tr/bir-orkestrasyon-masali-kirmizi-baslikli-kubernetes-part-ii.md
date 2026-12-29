@@ -47,9 +47,9 @@ Bir reklam teknolojisi krallığı, büyük veri analizleri yaparak müşteriler
 
 ### 5.7 Sürekli Entegrasyon ve Dağıtım: Hızlı ve Güvenilir Güncellemeler
 
-Kubernetes, CI/CD süreçlerini daha verimli hale getirdi. Uygulamaların yeni sürümleri hızlıca yayına alınabilir ve geri dönüşler kolayca yapılabilirdi. Bu, geliştirme hızını artırdı ve hataların daha hızlı tespit edilip düzeltilmesini sağladı.
+Kubernetes, CI/CD süreçlerini daha verimli hale getirdi. Uygulamaların yeni sürümleri hızlıca yayına alınabilir ve geri dönüşler kolayca yapılabilirdi. Geliştiriciler, değişiklikleri biriktirip tek bir büyük sürümde çıkarmak yerine küçük parçalar halinde yayınlayabiliyordu.
 
-Bir medya krallığı, haber uygulamasını sürekli güncelleyerek kullanıcılarına en yeni içerikleri sunmak istiyordu. Kubernetes sayesinde, geliştiriciler yeni özellikleri hızla test edebiliyor ve hatasız bir şekilde yayına alabiliyorlardı. Bu, kullanıcı deneyimini sürekli olarak iyileştiriyordu. Kubernetes, medya dünyasında da bir kahraman haline geldi.
+Bir medya krallığı, haber uygulamasını sürekli güncelleyerek kullanıcılarına en yeni içerikleri sunmak istiyordu. Kubernetes sayesinde, geliştiriciler yeni özellikleri hızla test edebiliyor ve hatasız bir şekilde yayına alabiliyorlardı. Okurlar da yeni özellikleri, bir sonraki büyük sürümü beklemeden kullanmaya başlıyordu. Kubernetes, medya dünyasında da bir kahraman haline geldi.
 
 ### 5.8 Yeni Alışkanlıkların Doğuşu: Kubernetes’in Geleceği
 

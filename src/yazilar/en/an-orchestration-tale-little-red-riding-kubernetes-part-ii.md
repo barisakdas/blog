@@ -48,9 +48,9 @@ An advertising technology kingdom wanted to run big data analyses to offer its c
 
 ### 5.7 Continuous integration and delivery: Fast and reliable updates
 
-Kubernetes made CI/CD processes more efficient. New versions of applications could be released quickly and rolled back easily. This sped up development and allowed errors to be detected and fixed faster.
+Kubernetes made CI/CD processes more efficient. New versions of applications could be released quickly and rolled back easily. Instead of saving changes up for one big release, developers could publish them in small pieces.
 
-A media kingdom wanted to keep updating its news application to bring its users the latest content. Thanks to Kubernetes, its developers could test new features quickly and release them without errors. This kept improving the user experience. Kubernetes became a hero in the media world too.
+A media kingdom wanted to keep updating its news application to bring its users the latest content. Thanks to Kubernetes, its developers could test new features quickly and release them without errors. Readers could start using new features without waiting for the next big release. Kubernetes became a hero in the media world too.
 
 ### 5.8 The birth of new habits: The future of Kubernetes
 
